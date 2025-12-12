@@ -1,0 +1,2972 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Developer Interview Handbook 2025</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.8;
+        color: #2c3e50;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 50px;
+        background: #ffffff;
+      }
+
+      h1 {
+        color: #1a5276;
+        font-size: 28pt;
+        font-weight: bold;
+        margin: 40px 0 30px 0;
+        padding-bottom: 15px;
+        border-bottom: 3px solid #1a5276;
+        text-align: center;
+      }
+
+      h2 {
+        color: #1a5276;
+        font-size: 20pt;
+        font-weight: bold;
+        margin: 35px 0 20px 0;
+        padding: 10px 0;
+        border-left: 5px solid #1a5276;
+        padding-left: 15px;
+        background: #ebf5fb;
+      }
+
+      .question {
+        color: #145a32;
+        font-size: 14pt;
+        font-weight: bold;
+        margin: 25px 0 10px 0;
+      }
+
+      .answer {
+        color: #2c3e50;
+        font-size: 12pt;
+        margin: 10px 0 20px 0;
+        text-align: justify;
+      }
+
+      .code-block {
+        background: #f4f6f7;
+        border-left: 4px solid #1f618d;
+        padding: 15px;
+        margin: 15px 0;
+        font-family: "Courier New", Courier, monospace;
+        font-size: 11pt;
+        overflow-x: auto;
+        border-radius: 4px;
+      }
+
+      .keyword {
+        color: #1f618d;
+        font-weight: bold;
+      }
+
+      .important {
+        color: #ca6f1e;
+        font-weight: bold;
+      }
+
+      ul {
+        margin: 10px 0 10px 30px;
+      }
+
+      li {
+        margin: 5px 0;
+      }
+
+      .tip-section {
+        background: #fef9e7;
+        border: 2px solid #f39c12;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 25px 0;
+      }
+
+      .tip-heading {
+        color: #ca6f1e;
+        font-size: 16pt;
+        font-weight: bold;
+        margin-bottom: 15px;
+      }
+
+      @media print {
+        body {
+          max-width: 100%;
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Developer Interview Handbook 2025</h1>
+
+    <h2>PHP Core Concepts (22 Questions)</h2>
+
+    <div class="question">1. What are Magic Functions?</div>
+    <div class="answer">
+      Magic functions in PHP are special functions that can be called
+      automatically without requiring explicit function calls. They start with
+      double underscores (__) and provide powerful mechanisms for
+      object-oriented programming. These functions include <br />
+      <span class="keyword">__construct()</span> which is called when an object
+      is instantiated, <br />
+      <span class="keyword">__destruct()</span> which is called when an object
+      is destroyed, <br />
+      <span class="keyword">__call($function, $args)</span> which is called when
+      invoking inaccessible methods. <br />
+      Other important magic functions include <br />
+      <span class="keyword">__callStatic()</span> for static methods,
+      <span class="keyword">__get()</span> and
+      <span class="keyword">__set()</span> for property access,
+      <span class="keyword">__isset()</span> and
+      <span class="keyword">__unset()</span> for property checking,
+      <span class="keyword">__sleep()</span> and
+      <span class="keyword">__wakeup()</span> for serialization,
+      <span class="keyword">__toString()</span> for string conversion,
+      <span class="keyword">__invoke()</span> for treating objects as functions,
+      <span class="keyword">__set_state()</span> for var_export(),
+      <span class="keyword">__clone()</span> for object cloning, and
+      <span class="keyword">__debugInfo()</span> for debugging with var_dump().
+    </div>
+
+    <div class="question">2. What is a Recursive Function?</div>
+    <div class="answer">
+      A recursive function is a function that calls itself during its execution
+      to solve problems that can be broken down into smaller, similar
+      sub-problems. Every recursive function must have two essential components:
+      a <span class="important">base case</span> which is the condition that
+      stops the recursion and prevents infinite loops, and a
+      <span class="important">recursive case</span> where the function calls
+      itself with modified parameters that move closer to the base case. Here's
+      a classic example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">function</span> factorial($n) {<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">if</span> ($n <= 1)
+      <span class="keyword">return</span> 1;
+      <span style="color: #16a085;">// Base case</span><br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> $n *
+      factorial($n - 1); <span style="color: #16a085;">// Recursive case</span
+      ><br />
+      }
+    </div>
+
+    <div class="question">3. What is PHPUnit?</div>
+    <div class="answer">
+      PHPUnit is a comprehensive unit testing framework for PHP that provides
+      developers with the tools to write and execute automated tests. It offers
+      test cases for organizing tests, assertions for verifying expected
+      behavior, mocks and stubs for isolating code under test, fixtures for
+      setting up test data, and code coverage analysis to measure how much of
+      your codebase is tested. PHPUnit follows the xUnit architecture and is the
+      de facto standard for testing PHP applications.
+    </div>
+
+    <div class="question">4. What are Traits?</div>
+    <div class="answer">
+      Traits are a mechanism for code reuse in PHP that allows classes to
+      inherit methods from multiple sources without using multiple inheritance.
+      They solve the <span class="important">diamond problem</span> that occurs
+      in languages with multiple inheritance. Classes can use multiple traits
+      simultaneously, enabling horizontal composition of behavior. Here's an
+      example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">trait</span> Logger {<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public function</span>
+      log($message) {<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword"
+        >echo</span
+      >
+      "Logging: " . $message;<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;}<br />
+      }<br /><br />
+      <span class="keyword">class</span> User {<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">use</span> Logger;<br />
+      }
+    </div>
+
+    <div class="question">5. What is Namespace?</div>
+    <div class="answer">
+      Namespaces in PHP provide a way to prevent naming conflicts and organize
+      code by grouping related classes, functions, and constants under a common
+      identifier. They are particularly useful in large applications and when
+      integrating third-party libraries that might have classes with the same
+      names. Namespaces create a hierarchical structure similar to file system
+      directories. Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">namespace</span> App\Models;<br /><br />
+      <span class="keyword">class</span> User { }<br /><br />
+      <span style="color: #16a085;">// Usage</span><br />
+      <span class="keyword">use</span> App\Models\User;<br />
+      $user = <span class="keyword">new</span> User();
+    </div>
+
+    <div class="question">
+      6. Difference between Public, Private, and Protected?
+    </div>
+    <div class="answer">
+      These are access modifiers that control the visibility and accessibility
+      of class properties and methods.
+      <span class="important">Public</span> members are accessible from anywhere
+      - outside the class, within the class, and in derived classes.
+      <span class="important">Private</span> members are only accessible within
+      the same class where they are declared, providing the highest level of
+      encapsulation. <span class="important">Protected</span> members are
+      accessible within the class itself and in any classes that inherit from it
+      (subclasses), but not from outside the class hierarchy.
+    </div>
+
+    <div class="question">7. What is the usage of the 'use' keyword?</div>
+    <div class="answer">
+      The <span class="keyword">use</span> keyword in PHP serves two primary
+      purposes. First, it is used to import namespaces and classes, making them
+      available in the current scope without requiring fully qualified names.
+      For example: <span class="keyword">use App\Models\User;</span> allows you
+      to reference the User class directly. Second, it is used to include traits
+      in classes, enabling code reuse through composition. For example:
+      <span class="keyword">use LoggerTrait;</span> inside a class definition
+      incorporates all methods from the LoggerTrait into that class.
+    </div>
+
+    <div class="question">8. Can we implement multiple inheritance in PHP?</div>
+    <div class="answer">
+      No, PHP does not support multiple inheritance directly, meaning a class
+      cannot extend more than one parent class simultaneously. However, PHP
+      provides two mechanisms to achieve similar functionality:
+      <span class="important">Traits</span> for code sharing and reuse across
+      multiple classes, and <span class="important">Interfaces</span> for
+      defining contracts that classes must implement. A class can implement
+      multiple interfaces and use multiple traits, providing flexibility in
+      design without the complexity and ambiguity of true multiple inheritance.
+    </div>
+
+    <div class="question">9. Difference between die() and exit()?</div>
+    <div class="answer">
+      The <span class="keyword">die()</span> and
+      <span class="keyword">exit()</span> functions are aliases of each other in
+      PHP, meaning they are functionally identical with no performance or
+      behavioral differences. Both functions terminate the execution of the
+      current script immediately. You can pass an optional message or status
+      code to either function. The choice between them is purely stylistic,
+      though <span class="keyword">exit()</span> is generally preferred in
+      production code as it sounds more professional.
+    </div>
+
+    <div class="question">10. What are Abstract Classes?</div>
+    <div class="answer">
+      Abstract classes are classes that contain at least one abstract method (a
+      method that is declared but not implemented) and cannot be instantiated
+      directly. They serve as blueprints for other classes, defining a common
+      interface while allowing child classes to provide specific
+      implementations. Abstract classes can contain both abstract methods
+      (without implementation) and concrete methods (with implementation). Child
+      classes must implement all abstract methods from the parent abstract
+      class. Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">abstract class</span> Animal {<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword"
+        >abstract public function</span
+      >
+      makeSound();<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public function</span>
+      sleep() {<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword"
+        >echo</span
+      >
+      "Sleeping...";<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;}<br />
+      }
+    </div>
+
+    <div class="question">11. What are Interfaces?</div>
+    <div class="answer">
+      Interfaces define contracts that specify what methods a class must
+      implement without providing the implementation details. They contain only
+      method signatures (declarations) and constants, with all methods being
+      implicitly public. Classes that implement an interface must provide
+      concrete implementations for all methods defined in the interface.
+      Interfaces enable polymorphism and allow different classes to be treated
+      uniformly based on shared behavior. Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">interface</span> PaymentInterface {<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public function</span>
+      processPayment($amount);<br />
+      }<br /><br />
+      <span class="keyword">class</span> CreditCardPayment
+      <span class="keyword">implements</span> PaymentInterface {<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public function</span>
+      processPayment($amount) {<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span
+        style="color: #16a085;"
+        >// Implementation</span
+      ><br />
+      &nbsp;&nbsp;&nbsp;&nbsp;}<br />
+      }
+    </div>
+
+    <div class="question">
+      12. Difference between Interfaces and Abstract Classes?
+    </div>
+    <div class="answer">
+      Interfaces and abstract classes serve different purposes in
+      object-oriented design. <span class="important">Interfaces</span> can only
+      contain constants and method signatures, with all methods being implicitly
+      public. A class can implement multiple interfaces, providing flexibility
+      in design. Interfaces cannot have constructors or properties.
+      <span class="important">Abstract classes</span>, on the other hand, can
+      have constants, properties, and both implemented and abstract methods.
+      They support protected and private methods, allow only single inheritance,
+      and can have constructors. Use interfaces when you want to define a
+      contract for what a class can do, and abstract classes when you want to
+      provide common functionality with some required customization.
+    </div>
+
+    <div class="question">13. What is Code First Programming?</div>
+    <div class="answer">
+      Code First Programming is a development approach where you write your
+      domain classes and entity models first in your programming language, and
+      then the database schema is automatically generated from these code
+      definitions. The database structure follows the object model defined in
+      the code. This approach is preferred when you have a clear understanding
+      of your application's domain model and want the flexibility to modify the
+      data structure through code changes. It's particularly popular in modern
+      frameworks that support Object-Relational Mapping (ORM).
+    </div>
+
+    <div class="question">14. What is Data First Programming?</div>
+    <div class="answer">
+      Data First Programming (also known as Database First) is a development
+      approach where you design and create the database schema first, including
+      tables, relationships, and constraints. After the database structure is
+      complete, you generate classes and models from the existing database
+      structure. This approach is beneficial when working with existing
+      databases, when database design is handled by database administrators, or
+      when you need to ensure the database structure follows specific standards
+      or optimization requirements before application development begins.
+    </div>
+
+    <div class="question">15. What is PHPSpec?</div>
+    <div class="answer">
+      PHPSpec is a Behavior Driven Development (BDD) framework for PHP that
+      focuses on specifying the behavior of your code through executable
+      examples. Unlike traditional unit testing frameworks that verify what the
+      code does, PHPSpec describes how objects should behave from the outside.
+      It encourages developers to think about design and behavior before writing
+      implementation code, using a descriptive syntax that reads almost like
+      natural language. PHPSpec automatically generates class and method stubs
+      based on specifications, helping to guide development.
+    </div>
+
+    <div class="question">16. Difference between include and require_once?</div>
+    <div class="answer">
+      The <span class="keyword">include</span> statement includes and evaluates
+      a specified file, but if the file is not found, it generates a warning and
+      continues executing the rest of the script. The
+      <span class="keyword">require_once</span> statement includes a file only
+      once (preventing duplicate inclusions), and if the file is not found, it
+      generates a fatal error and stops script execution immediately. Use
+      <span class="keyword">require_once</span> for critical files like
+      configuration or class definitions where the application cannot function
+      without them. Use <span class="keyword">include</span> for optional
+      components like templates where the application can continue even if the
+      file is missing.
+    </div>
+
+    <div class="question">17. Difference between print_r and echo?</div>
+    <div class="answer">
+      <span class="keyword">echo</span> is a language construct used to output
+      one or more strings. It's faster than print, doesn't have a return value,
+      and can take multiple parameters without parentheses. It's used
+      exclusively for outputting strings and simple values.
+      <span class="keyword">print_r()</span> is a function designed to print
+      human-readable information about a variable. It can display arrays and
+      objects in a structured, readable format, showing keys and values. It
+      returns true on success and is primarily used for debugging to inspect
+      complex data structures.
+    </div>
+
+    <div class="question">18. Implode & Explode?</div>
+    <div class="answer">
+      These are string and array manipulation functions that perform inverse
+      operations. <span class="keyword">implode($glue, $array)</span> joins
+      array elements together into a single string using a specified glue string
+      as the separator between elements.
+      <span class="keyword">explode($delimiter, $string)</span> splits a string
+      into an array using a specified delimiter to determine where to break the
+      string. Example:
+    </div>
+    <div class="code-block">
+      $array = ['apple', 'banana', 'cherry'];<br />
+      $string = <span class="keyword">implode</span>(', ', $array);
+      <span style="color: #16a085;">// "apple, banana, cherry"</span><br />
+      $newArray = <span class="keyword">explode</span>(', ', $string);
+      <span style="color: #16a085;">// ['apple', 'banana', 'cherry']</span>
+    </div>
+
+    <div class="question">19. What are PHP Attributes (PHP 8+)?</div>
+    <div class="answer">
+      PHP Attributes, introduced in PHP 8, provide a structured way to add
+      metadata to code declarations such as classes, methods, functions, and
+      properties. They replace the old docblock annotations with a native syntax
+      that can be accessed through reflection APIs. Attributes are particularly
+      useful in frameworks like Symfony and Laravel for routing, validation, and
+      configuration. Example:
+    </div>
+    <div class="code-block">
+      #[Route('/api/users')]<br />
+      <span class="keyword">public function</span> index() { }<br /><br />
+      <span style="color: #16a085;"
+        >// Used with reflection APIs or frameworks</span
+      >
+    </div>
+
+    <div class="question">20. Explain SOLID Principles in PHP Context</div>
+    <div class="answer">
+      SOLID is an acronym for five object-oriented design principles that make
+      software more maintainable and scalable.
+      <span class="important">Single Responsibility</span> means each class
+      should have only one reason to change, focusing on a single concern.
+      <span class="important">Open/Closed</span> states that classes should be
+      open for extension but closed for modification, achieved through
+      inheritance and interfaces.
+      <span class="important">Liskov Substitution</span> requires that subtype
+      objects must be substitutable for their base types without breaking the
+      application.
+      <span class="important">Interface Segregation</span> advocates for small,
+      specific interfaces rather than large, general ones.
+      <span class="important">Dependency Inversion</span> means depending on
+      abstractions (interfaces) rather than concrete implementations. For
+      example, inject interfaces through constructors rather than instantiating
+      concrete classes directly within a class.
+    </div>
+
+    <div class="question">
+      21. How do you handle Exceptions and Custom Error Handlers in PHP?
+    </div>
+    <div class="answer">
+      Exception handling in PHP uses try-catch blocks to gracefully handle
+      errors and maintain application flow. You can catch specific exception
+      types to handle different error scenarios appropriately. Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">try</span> {<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span style="color: #16a085;">// risky code</span
+      ><br />
+      } <span class="keyword">catch</span> (ValidationException $e) {<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span>
+      response()->json(['error' => $e->getMessage()], 400);<br />
+      }
+    </div>
+    <div class="answer">
+      Custom error handlers can be set using
+      <span class="keyword">set_exception_handler()</span> for uncaught
+      exceptions and <span class="keyword">set_error_handler()</span> for
+      general errors, allowing you to define custom logic for logging, user
+      notifications, and error formatting.
+    </div>
+
+    <div class="question">22. What is Late Static Binding in PHP?</div>
+    <div class="answer">
+      Late Static Binding is a feature where
+      <span class="keyword">static::</span> resolves to the class that was
+      actually called at runtime, rather than the class where the method was
+      defined. This is different from <span class="keyword">self::</span>, which
+      always refers to the class where it's written (early binding). Late static
+      binding is particularly useful in traits and inheritance hierarchies where
+      you want methods to reference the calling class. Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">trait</span> Loggable {<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword"
+        >public static function</span
+      >
+      log() { <span class="keyword">return</span>
+      <span class="keyword">static</span>::class; }<br />
+      }
+    </div>
+
+    <h2>Laravel Concepts (35 Questions)</h2>
+
+    <div class="question">1. What are Service Providers?</div>
+    <div class="answer">
+      Service Providers are the central place in Laravel for configuring and
+      bootstrapping application components. They are responsible for binding
+      services into the service container, registering event listeners,
+      middleware, and routes. Every Laravel application has a
+      <span class="keyword">config/app.php</span> file that lists all service
+      providers. Service providers have two primary methods:
+      <span class="keyword">register()</span> for binding things into the
+      container, and <span class="keyword">boot()</span> for performing actions
+      after all services are registered. They are the foundation of Laravel's
+      architecture and enable dependency injection throughout the framework.
+    </div>
+
+    <div class="question">2. What are Service Containers?</div>
+    <div class="answer">
+      The Service Container (also called IoC Container or Dependency Injection
+      Container) is Laravel's powerful tool for managing class dependencies and
+      performing dependency injection automatically. It resolves dependencies by
+      analyzing constructor parameters and automatically injecting the required
+      instances. The container can bind interfaces to concrete implementations,
+      manage singleton instances, and resolve complex dependency graphs. This
+      enables loose coupling, easier testing through mocking, and more
+      maintainable code by removing hard-coded dependencies.
+    </div>
+
+    <div class="question">3. What are Migrations?</div>
+    <div class="answer">
+      Migrations are version control for your database, allowing you to
+      programmatically define and modify your database schema using PHP code
+      rather than SQL. They provide several critical benefits: version control
+      for database structure, seamless team collaboration by sharing schema
+      changes through source control, environment synchronization ensuring
+      development, staging, and production databases stay consistent, and
+      rollback capabilities to undo changes if needed. Migrations use a simple,
+      expressive syntax and can be run forward or backward with artisan
+      commands.
+    </div>
+
+    <div class="question">4. What is ORM in Laravel?</div>
+    <div class="answer">
+      Eloquent ORM (Object-Relational Mapping) is Laravel's powerful
+      implementation of the ActiveRecord pattern for database interactions. It
+      provides an elegant, expressive syntax for working with databases where
+      each database table has a corresponding Model class. Eloquent handles
+      complex operations like relationships (one-to-one, one-to-many,
+      many-to-many), eager loading, lazy loading, query scopes, and model
+      events. Instead of writing SQL queries, you work with objects and call
+      methods, making database operations more intuitive and maintainable.
+    </div>
+
+    <div class="question">5. What is Soft Deleting?</div>
+    <div class="answer">
+      Soft Deleting is a Laravel feature that marks records as deleted by
+      setting a <span class="keyword">deleted_at</span> timestamp instead of
+      physically removing them from the database. This allows you to maintain
+      data integrity, implement an "undo" feature, comply with data retention
+      regulations, and audit deletion history. Soft-deleted records are
+      automatically excluded from query results unless you explicitly include
+      them. Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">use</span>
+      Illuminate\Database\Eloquent\SoftDeletes;<br /><br />
+      <span class="keyword">class</span> User
+      <span class="keyword">extends</span> Model {<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">use</span>
+      SoftDeletes;<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">protected</span> $dates =
+      ['deleted_at'];<br />
+      }
+    </div>
+
+    <div class="question">6. What are Laravel Middlewares?</div>
+    <div class="answer">
+      Middleware provides a convenient mechanism for filtering and inspecting
+      HTTP requests entering your application. They act as layers between the
+      request and your application logic. There are two main types:
+      <span class="important">Global middleware</span> runs on every HTTP
+      request to your application and is registered in the HTTP kernel, while
+      <span class="important">Route middleware</span> is assigned to specific
+      routes or route groups. Common uses include authentication checking, CORS
+      handling, request logging, and API rate limiting. Middleware can modify
+      requests before they reach controllers and responses before they're sent
+      to clients.
+    </div>
+
+    <div class="question">7. What are Facades?</div>
+    <div class="answer">
+      Facades provide a static interface to classes that are available in the
+      application's service container, acting as static proxies to underlying
+      classes. They offer an expressive, memorable syntax while maintaining
+      testability and flexibility. Under the hood, Facades use PHP's magic
+      <span class="keyword">__callStatic()</span> method to dynamically resolve
+      calls from the static facade to methods on the underlying service.
+      Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">use</span>
+      Illuminate\Support\Facades\DB;<br /><br />
+      DB::table('users')->get();
+    </div>
+
+    <div class="question">8. What is Eager Loading?</div>
+    <div class="answer">
+      Eager Loading is a technique to solve the N+1 query problem by loading
+      related models in advance using the
+      <span class="keyword">with()</span> method. Without eager loading,
+      accessing relationships in a loop results in one query for the main
+      records plus one additional query for each record's relationship (N+1
+      queries). With eager loading, Laravel loads all relationships in just two
+      queries: one for the main records and one for all related records.
+      Example:
+    </div>
+    <div class="code-block">
+      $users = User::<span class="keyword">with</span>('profile')->get();
+      <span style="color: #16a085;">// Single query for profiles</span>
+    </div>
+
+    <div class="question">9. What are Model Factories?</div>
+    <div class="answer">
+      Model Factories are a powerful feature for generating fake data for
+      testing and database seeding. They define default attributes for your
+      Eloquent models using the Faker library, making it easy to create multiple
+      test instances with realistic data. Factories are defined using the
+      <span class="keyword">definition()</span> method and can include
+      relationships, states, and custom attribute logic. Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">public function</span> definition() {<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> [<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'name' =>
+      $this->faker->name(),<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'email' =>
+      $this->faker->unique()->email(),<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;];<br />
+      }
+    </div>
+
+    <div class="question">10. What is Laravel Tinker?</div>
+    <div class="answer">
+      Laravel Tinker is an interactive REPL (Read-Eval-Print Loop) powered by
+      PsySH that allows command-line interaction with your Laravel application.
+      It's invaluable for debugging, testing code snippets, querying the
+      database, manipulating models, and exploring your application's
+      functionality without building temporary routes or controllers. You can
+      execute any PHP code, access service container bindings, and interact with
+      your entire application in real-time from the command line.
+    </div>
+
+    <div class="question">11. What are Named Routes?</div>
+    <div class="answer">
+      Named Routes assign convenient names to routes, allowing you to generate
+      URLs or redirects without knowing the actual URL structure. This makes
+      your code more maintainable because changing a route URL only requires
+      updating the route definition, not every reference to it throughout your
+      application. Example:
+    </div>
+    <div class="code-block">
+      Route::get('/profile', 'UserController@profile')->name('profile');<br />
+      $url = <span class="keyword">route</span>('profile');
+      <span style="color: #16a085;">// Generates URL</span>
+    </div>
+
+    <div class="question">12. What is Route Caching?</div>
+    <div class="answer">
+      Route Caching compiles all of your application's routes into a single
+      cached file, dramatically improving route registration performance in
+      production environments. This is particularly beneficial for applications
+      with hundreds of routes. The cache file is generated using
+      <span class="keyword">php artisan route:cache</span> and should be
+      regenerated whenever routes change. Note that route caching doesn't work
+      with closure-based routes; you must use controller actions instead.
+    </div>
+
+    <div class="question">13. What is Rate Limiting?</div>
+    <div class="answer">
+      Rate Limiting controls the number of requests a client can make to your
+      application within a given time period, protecting against abuse, DDoS
+      attacks, and excessive resource consumption. Laravel provides built-in
+      rate limiting through the
+      <span class="keyword">throttle</span> middleware. You can define custom
+      rate limiters in your
+      <span class="keyword">RouteServiceProvider</span> with different limits
+      for different scenarios, such as authenticated vs. guest users or
+      different API tiers.
+    </div>
+
+    <div class="question">14. What is Singleton Pattern?</div>
+    <div class="answer">
+      The Singleton Pattern ensures that a class has only one instance
+      throughout the application lifecycle and provides a global access point to
+      that instance. This is useful for managing shared resources like database
+      connections, configuration managers, or logging services. Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">class</span> Database {<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">private static</span>
+      $instance = null;<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">private function</span>
+      __construct() {}<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword"
+        >public static function</span
+      >
+      getInstance() {<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword"
+        >if</span
+      >
+      (self::$instance === null) {<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self::$instance
+      = <span class="keyword">new</span> Database();<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword"
+        >return</span
+      >
+      self::$instance;<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;}<br />
+      }
+    </div>
+
+    <div class="question">15. What are Laravel Collections?</div>
+    <div class="answer">
+      Laravel Collections are fluent, convenient wrappers for working with
+      arrays of data, offering dozens of powerful methods for filtering,
+      mapping, reducing, and manipulating data. They provide a chainable,
+      expressive syntax that makes complex array operations readable and
+      maintainable. Collections are returned by Eloquent queries and can be
+      created manually. Example:
+    </div>
+    <div class="code-block">
+      $filtered = <span class="keyword">collect</span>([1, 2, 3, 4, 5])-><span
+        class="keyword"
+        >filter</span
+      >(<span class="keyword">fn</span>($v) => $v > 2);
+    </div>
+
+    <div class="question">16. What is Laravel Queue System?</div>
+    <div class="answer">
+      The Laravel Queue System allows you to defer time-consuming tasks for
+      later processing, keeping your application responsive. Queues handle jobs
+      asynchronously in the background, such as sending emails, processing
+      uploads, generating reports, or making API calls. The system includes
+      three main components: <span class="important">Jobs</span> (units of work
+      to be processed), <span class="important">Queue Drivers</span> (storage
+      backends like database, Redis, or Amazon SQS), and
+      <span class="important">Workers</span> (processes that retrieve and
+      execute jobs from the queue).
+    </div>
+
+    <div class="question">17. What are Event Listeners?</div>
+    <div class="answer">
+      Event Listeners implement the Observer pattern in Laravel for decoupling
+      application logic. Events broadcast occurrences (like user registration or
+      order placement), while listeners handle the responses to those events.
+      This architecture allows multiple actions to be triggered by a single
+      event without coupling them together. Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">class</span> UserRegistered {
+      <span class="keyword">public</span> $user; }<br /><br />
+      <span class="keyword">class</span> SendWelcomeEmail { <br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public function</span>
+      handle(UserRegistered $e) { } <br />
+      }
+    </div>
+
+    <div class="question">18. Difference between web routes and API routes</div>
+    <div class="answer">
+      <span class="important">Web routes</span> (defined in
+      <span class="keyword">routes/web.php</span>) are designed for
+      browser-based applications with session state management, CSRF protection,
+      cookie encryption, and the web middleware group automatically applied.
+      They maintain session information between requests and handle traditional
+      server-rendered pages. <span class="important">API routes</span> (defined
+      in <span class="keyword">routes/api.php</span>) are designed for stateless
+      API interactions, automatically prefixed with
+      <span class="keyword">/api</span>, include throttling by default, use the
+      api middleware group, and return JSON responses. They don't maintain
+      session state and are ideal for mobile apps or JavaScript frontends.
+    </div>
+
+    <div class="question">19. Difference between PUT and PATCH</div>
+    <div class="answer">
+      These HTTP methods represent different approaches to updating resources.
+      <span class="important">PUT</span> requests update an entire resource,
+      requiring the client to send a complete representation of the resource
+      with all fields, even those that haven't changed. If a field is omitted,
+      it might be set to null or default values.
+      <span class="important">PATCH</span> requests perform partial updates,
+      allowing the client to send only the fields that need to change. This is
+      more efficient and reduces bandwidth usage when modifying just a few
+      fields of a large resource.
+    </div>
+
+    <div class="question">20. What are Accessors & Mutators?</div>
+    <div class="answer">
+      Accessors and Mutators provide a way to format Eloquent attribute values
+      when retrieving or setting them.
+      <span class="important">Accessors</span> transform attributes when
+      retrieving them from the database, allowing you to combine fields or
+      format data for presentation.
+      <span class="important">Mutators</span> transform attributes when storing
+      them to the database, such as encrypting passwords or formatting dates.
+      Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">public function</span> getFullNameAttribute() {<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span>
+      $this->first_name . ' ' . $this->last_name;<br />
+      }<br /><br />
+      <span class="keyword">public function</span> setPasswordAttribute($value)
+      {<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;$this->attributes['password'] =
+      <span class="keyword">bcrypt</span>($value);<br />
+      }
+    </div>
+
+    <div class="question">21. What is Multi-Authentication in Laravel?</div>
+    <div class="answer">
+      Multi-Authentication allows you to implement multiple authentication
+      systems within a single Laravel application using guards and providers.
+      This is essential for applications that need separate authentication for
+      different user types, such as regular users and administrators, or
+      customers and employees. Each guard has its own provider, middleware, and
+      authentication logic. Example configuration:
+    </div>
+    <div class="code-block">
+      'guards' => [<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;'web' => ['driver' => 'session', 'provider' =>
+      'users'],<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;'admin' => ['driver' => 'session', 'provider' =>
+      'admins'],<br />
+      ],
+    </div>
+
+    <div class="question">22. What are Queues, Jobs, and Events?</div>
+    <div class="answer">
+      These are complementary Laravel features for handling asynchronous
+      operations. <span class="important">Jobs</span> are self-contained units
+      of work that can be dispatched to queues for asynchronous processing, such
+      as sending emails or processing images.
+      <span class="important">Queues</span> store jobs temporarily until workers
+      can process them, using various backends like database, Redis, or Amazon
+      SQS. <span class="important">Events & Listeners</span> implement the
+      Observer pattern, where events represent significant occurrences in your
+      application and listeners respond to those events, allowing decoupled,
+      reactive programming.
+    </div>
+
+    <div class="question">23. What are Laravel Notifications?</div>
+    <div class="answer">
+      Notifications provide a simple, expressive API for sending notifications
+      across multiple channels including Mail, Database storage, Broadcasting
+      (via Laravel Echo and Pusher), SMS (via Nexmo/Twilio), and Slack.
+      Notifications can be sent to one or multiple channels simultaneously, and
+      you can customize the notification format for each channel. They're ideal
+      for user notifications, system alerts, and real-time updates.
+    </div>
+
+    <div class="question">24. What is Redis Usage in Laravel?</div>
+    <div class="answer">
+      Redis is an in-memory key-value data store that Laravel can use for
+      multiple purposes: as a <span class="important">Cache driver</span> for
+      fast data retrieval, as a
+      <span class="important">Session driver</span> for storing user session
+      data, as a <span class="important">Queue driver</span> for handling
+      background jobs, and for <span class="important">Pub/Sub</span> messaging
+      patterns. Redis provides exceptional performance for operations that
+      require fast read/write access and supports complex data structures like
+      lists, sets, and sorted sets.
+    </div>
+
+    <div class="question">
+      25. What are Caching Strategies and Invalidation?
+    </div>
+    <div class="answer">
+      Laravel supports various caching strategies including tag-based caching
+      for grouping related cache items, TTL (Time To Live) for automatic
+      expiration, and versioned keys for cache invalidation. Key methods include
+      <span class="keyword">Cache::remember()</span> for storing data with a
+      callback if it doesn't exist,
+      <span class="keyword">Cache::forget()</span> for removing specific items,
+      and <span class="keyword">Cache::tags()</span> for organizing and
+      invalidating groups of related cached data. Effective caching strategies
+      can dramatically improve application performance by reducing database
+      queries and computational overhead.
+    </div>
+
+    <div class="question">26. What is Laravel Horizon?</div>
+    <div class="answer">
+      Horizon is a beautiful dashboard and configuration system for Laravel's
+      Redis-powered queues. It provides real-time monitoring of job throughput,
+      runtime, failed jobs, and queue metrics through an intuitive UI. Horizon
+      includes features like job retry logic, queue prioritization, and
+      supervisor configuration. It's launched with:
+    </div>
+    <div class="code-block">
+      php artisan horizon
+    </div>
+
+    <div class="question">27. What are Gates and Policies?</div>
+    <div class="answer">
+      Gates and Policies are Laravel's authorization mechanisms for controlling
+      user access to resources. <span class="important">Gates</span> are
+      closure-based authorization checks defined in the
+      <span class="keyword">AuthServiceProvider</span>, ideal for simple
+      authorization logic that doesn't revolve around specific models.
+      <span class="important">Policies</span> are class-based authorization tied
+      directly to models, organizing authorization logic for specific resources.
+      Policies are more structured and appropriate for complex authorization
+      scenarios with multiple actions on resources.
+    </div>
+
+    <div class="question">28. What are Laravel Security Best Practices?</div>
+    <div class="answer">
+      Laravel implements multiple security measures.
+      <span class="important">CSRF protection</span> uses auto-included tokens
+      in forms to prevent cross-site request forgery attacks.
+      <span class="important">XSS prevention</span> is handled by Blade's double
+      curly brace syntax <span class="keyword">{{ }}</span> which automatically
+      escapes output. <span class="important">SQL Injection protection</span> is
+      built into Eloquent and the query builder through parameterized queries.
+      Additional practices include using HTTPS, implementing rate limiting,
+      validating all input, keeping dependencies updated, using environment
+      variables for sensitive data, and following the principle of least
+      privilege for database users.
+    </div>
+
+    <div class="question">29. What is Task Scheduling?</div>
+    <div class="answer">
+      Laravel's Task Scheduling allows you to define scheduled tasks within your
+      application using an expressive, fluent syntax in
+      <span class="keyword">app/Console/Kernel.php</span>. Instead of creating
+      multiple cron entries, you create a single cron job that runs
+      <span class="keyword">php artisan schedule:run</span> every minute, and
+      Laravel handles executing the scheduled tasks at their appropriate times.
+      Example:
+    </div>
+    <div class="code-block">
+      $schedule->command('emails:send')->dailyAt('09:00');
+    </div>
+
+    <div class="question">30. What is Repository and Service Pattern?</div>
+    <div class="answer">
+      The Repository and Service pattern separates data access logic
+      (Repository) from business logic (Service), creating a cleaner
+      architecture. <span class="important">Repositories</span> abstract
+      database operations and provide a contract for data access, making it easy
+      to swap data sources. <span class="important">Services</span> contain
+      business logic and orchestrate operations using repositories. This
+      separation improves testability, maintainability, and adheres to Single
+      Responsibility Principle. Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">interface</span> UserRepositoryInterface { <br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public function</span>
+      find($id); <br />
+      }
+    </div>
+
+    <div class="question">
+      31. What is Dependency Injection and Service Container?
+    </div>
+    <div class="answer">
+      Dependency Injection is a design pattern where classes receive their
+      dependencies from external sources rather than creating them internally.
+      Laravel's Service Container automatically resolves class dependencies by
+      analyzing type-hinted constructor parameters and injecting the appropriate
+      instances. This promotes loose coupling, easier testing through mocking,
+      and more flexible, maintainable code. Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">public function</span> __construct(UserRepository
+      $repo) { <br />
+      &nbsp;&nbsp;&nbsp;&nbsp;$this->repo = $repo; <br />
+      }
+    </div>
+
+    <div class="question">
+      32. What is Laravel Octane and When Would You Use It?
+    </div>
+    <div class="answer">
+      Laravel Octane supercharges your application's performance by serving your
+      application using high-powered application servers like Swoole or
+      RoadRunner. These servers keep your application loaded in memory between
+      requests, eliminating the bootstrapping overhead on each request and
+      boosting performance by 10x or more. Octane is ideal for high-traffic
+      APIs, real-time applications, and microservices where response time is
+      critical. Launch with:
+    </div>
+    <div class="code-block">
+      php artisan octane:start --server=swoole
+    </div>
+
+    <div class="question">33. Explain Laravel Broadcasting and Echo</div>
+    <div class="answer">
+      Broadcasting allows you to send events from your server-side Laravel
+      application to client-side JavaScript applications in real-time via
+      WebSockets. Laravel integrates with Pusher, Redis, and Ably for
+      broadcasting. Laravel Echo is a JavaScript library that makes it easy to
+      subscribe to channels and listen for events broadcast by Laravel. Example:
+    </div>
+    <div class="code-block">
+      Echo.channel('orders')<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;.listen('OrderShipped', (e) => {
+      console.log(e.order); });
+    </div>
+
+    <div class="question">
+      34. How Do You Implement API Versioning in Laravel?
+    </div>
+    <div class="answer">
+      API versioning can be implemented through several approaches.
+      <span class="important">Route prefixes</span> group routes under version
+      identifiers like
+      <span class="keyword">Route::prefix('v1')->group(...)</span>.
+      <span class="important">Header-based versioning</span> checks custom
+      accept headers like
+      <span class="keyword">Accept: application/vnd.api.v1+json</span>. You can
+      also use packages like spatie/laravel-route-attributes for attribute-based
+      versioning. Versioning is crucial for maintaining backward compatibility
+      while evolving your API.
+    </div>
+
+    <div class="question">
+      35. What are Laravel Scout and Algolia Integration?
+    </div>
+    <div class="answer">
+      Laravel Scout provides a simple, driver-based solution for adding
+      full-text search to your Eloquent models. It automatically keeps your
+      search indexes in sync with your Eloquent records. Scout supports multiple
+      drivers including Algolia, Meilisearch, and database. Installation and
+      usage:
+    </div>
+    <div class="code-block">
+      composer require laravel/scout<br />
+      User::<span class="keyword">search</span>('John')->get();
+    </div>
+
+    <h2>JavaScript (Advanced) (15 Questions)</h2>
+
+    <div class="question">1. What are Data Types (primitive vs reference)?</div>
+    <div class="answer">
+      JavaScript has two categories of data types.
+      <span class="important">Primitive types</span> include number, string,
+      boolean, null, undefined, symbol, and bigint. These are immutable and
+      stored directly in the variable location. When you copy a primitive value,
+      you create an independent copy.
+      <span class="important">Reference types</span> include object, array, and
+      function. These are mutable and stored by reference, meaning the variable
+      holds a memory address pointing to the actual value. When you copy a
+      reference type, both variables point to the same object in memory, so
+      changes through one variable affect the other.
+    </div>
+
+    <div class="question">2. What is the 'this' keyword?</div>
+    <div class="answer">
+      The <span class="keyword">this</span> keyword in JavaScript is
+      context-dependent and refers to the object that is executing the current
+      code. In the <span class="important">global context</span>, this refers to
+      the window object (in browsers).
+      <span class="important">Inside a method</span>, this refers to the owning
+      object. In <span class="important">arrow functions</span>, this is
+      lexically bound, meaning it captures the this value from the surrounding
+      context at definition time rather than call time. Understanding this is
+      crucial for proper object-oriented JavaScript programming.
+    </div>
+
+    <div class="question">3. What are Closures?</div>
+    <div class="answer">
+      A closure is a function that remembers and has access to variables from
+      its lexical scope, even after the outer function has finished executing.
+      Closures enable data privacy, function factories, and currying. They form
+      the basis of many JavaScript design patterns. Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">function</span> counter() {<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">let</span> count = 0;<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> () =>
+      ++count;<br />
+      }
+    </div>
+
+    <div class="question">4. What is Hoisting?</div>
+    <div class="answer">
+      Hoisting is JavaScript's behavior of moving variable and function
+      declarations to the top of their scope before code execution.
+      <span class="keyword">var</span> declarations and
+      <span class="keyword">function</span> declarations are hoisted, but
+      initializations are not. <span class="keyword">let</span> and
+      <span class="keyword">const</span> are also hoisted but remain in a
+      "temporal dead zone" from the start of the block until the declaration is
+      encountered, throwing a ReferenceError if accessed before initialization.
+      Understanding hoisting helps avoid confusing bugs and write more
+      predictable code.
+    </div>
+
+    <div class="question">5. What are Event Bubbling and Capturing?</div>
+    <div class="answer">
+      Event propagation in JavaScript has three phases.
+      <span class="important">Capturing phase</span> travels from the window
+      down through ancestors to the target element (top-down).
+      <span class="important">Target phase</span> occurs when the event reaches
+      the target element itself.
+      <span class="important">Bubbling phase</span> travels from the target back
+      up through ancestors to the window (bottom-up). You can control which
+      phase handles events using addEventListener's third parameter: true for
+      capturing phase, false (default) for bubbling phase. Understanding event
+      propagation is essential for event delegation and proper event handling.
+    </div>
+
+    <div class="question">6. What are Promises and async/await?</div>
+    <div class="answer">
+      Promises represent the eventual completion or failure of an asynchronous
+      operation and its resulting value. They have three states: pending,
+      fulfilled, or rejected. Promises can be chained using
+      <span class="keyword">.then()</span> and handle errors with
+      <span class="keyword">.catch()</span>. The
+      <span class="keyword">async/await</span> syntax provides a cleaner way to
+      work with promises, making asynchronous code look and behave more like
+      synchronous code. Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">const</span> data =
+      <span class="keyword">await</span> fetch('/api');
+    </div>
+
+    <div class="question">7. What are Event Loop & Microtasks?</div>
+    <div class="answer">
+      The event loop is JavaScript's single-threaded mechanism for handling
+      asynchronous operations through different phases: timers (setTimeout,
+      setInterval), I/O callbacks, poll (checking for new I/O events), check
+      (setImmediate), and close callbacks.
+      <span class="important">Microtasks</span> (Promises, process.nextTick)
+      have higher priority than
+      <span class="important">macrotasks</span> (setTimeout, setInterval) and
+      execute before the next render. This ensures Promise callbacks run
+      immediately after the current task, before any timer callbacks or
+      rendering, providing predictable asynchronous behavior.
+    </div>
+
+    <div class="question">8. What is Prototypal Inheritance?</div>
+    <div class="answer">
+      JavaScript uses prototypal inheritance where objects inherit properties
+      and methods from other objects through the prototype chain. Every object
+      has an internal link to another object called its prototype. When you try
+      to access a property, JavaScript first looks on the object itself, then
+      walks up the prototype chain until it finds the property or reaches null.
+      Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">function</span> Person() {}<br />
+      Person.prototype.sayHi = <span class="keyword">function</span>() {};
+    </div>
+
+    <div class="question">9. What are var / let / const?</div>
+    <div class="answer">
+      These are variable declaration keywords with different scoping and
+      behavior. <span class="keyword">var</span> is function-scoped, hoisted to
+      the function level, and can be redeclared.
+      <span class="keyword">let</span> is block-scoped, not hoisted (temporal
+      dead zone), and cannot be redeclared in the same scope.
+      <span class="keyword">const</span> is also block-scoped like let, but
+      creates an immutable binding (the reference cannot be changed, though
+      object properties can be modified). Modern JavaScript prefers const by
+      default, let when reassignment is needed, and avoids var.
+    </div>
+
+    <div class="question">10. What are Debouncing & Throttling?</div>
+    <div class="answer">
+      These are techniques for controlling function execution frequency.
+      <span class="important">Debouncing</span> delays function execution until
+      after a period of inactivity, resetting the timer if the event fires again
+      before the delay expires. This is ideal for search inputs where you want
+      to wait until the user stops typing.
+      <span class="important">Throttling</span> limits function execution to
+      once per specified time period, ensuring it runs at most once every N
+      milliseconds regardless of how many times the event fires. This is ideal
+      for scroll or resize handlers where you want regular but controlled
+      updates.
+    </div>
+
+    <div class="question">11. What are ES6+ Features?</div>
+    <div class="answer">
+      ES6 and later versions introduced numerous features that modernized
+      JavaScript. Key features include
+      <span class="important">destructuring</span> for extracting values from
+      arrays/objects, <span class="important">arrow functions</span> with
+      concise syntax and lexical this,
+      <span class="important">modules</span> (import/export) for code
+      organization, <span class="important">template literals</span> for string
+      interpolation, <span class="important">async/await</span> for cleaner
+      asynchronous code,
+      <span class="important">spread/rest operators</span> for array/object
+      manipulation, and <span class="important">promises</span> for handling
+      asynchronous operations. These features have made JavaScript more
+      expressive, readable, and powerful.
+    </div>
+
+    <div class="question">12. Explain Generators and Iterators in JS</div>
+    <div class="answer">
+      Generators are special functions that can pause and resume execution,
+      making them ideal for creating iterators and handling asynchronous flows.
+      They're defined with <span class="keyword">function*</span> syntax and use
+      the <span class="keyword">yield</span> keyword to pause execution and
+      return values. Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">function*</span> gen() {
+      <span class="keyword">yield</span> 1;
+      <span class="keyword">yield</span> 2; }<br />
+      <span class="keyword">for</span> (<span class="keyword">let</span> val
+      <span class="keyword">of</span> gen()) console.log(val);
+    </div>
+
+    <div class="question">13. What are ES Modules vs CommonJS?</div>
+    <div class="answer">
+      <span class="important">ES Modules</span> use
+      <span class="keyword">import</span> and
+      <span class="keyword">export</span> syntax, are statically analyzed
+      (enabling tree-shaking for smaller bundles), and are the modern JavaScript
+      standard supported natively in browsers.
+      <span class="important">CommonJS</span> uses
+      <span class="keyword">require()</span> and
+      <span class="keyword">module.exports</span>, is dynamic (loaded at
+      runtime), and is the traditional Node.js module system. ES Modules are
+      preferred for new projects due to better optimization and standardization.
+      Use dynamic <span class="keyword">import()</span> for code-splitting and
+      lazy loading.
+    </div>
+
+    <div class="question">14. How Do WeakMap/WeakSet Differ from Map/Set?</div>
+    <div class="answer">
+      WeakMap and WeakSet are "weak" collections that allow garbage collection
+      of their keys/objects, preventing memory leaks in certain scenarios.
+      Unlike Map/Set, weak collections only accept objects as keys (not
+      primitives), don't prevent garbage collection of keys when no other
+      references exist, and aren't iterable. They're ideal for storing metadata
+      about objects without preventing those objects from being garbage
+      collected. Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">let</span> user = { name: 'John' };<br />
+      <span class="keyword">let</span> map =
+      <span class="keyword">new</span> WeakMap([[user, 'data']]);
+    </div>
+
+    <div class="question">
+      15. What is the Pipeline Operator (|>) in ES2025?
+    </div>
+    <div class="answer">
+      The Pipeline Operator provides clean functional chaining by passing the
+      result of one expression as input to the next function. It improves code
+      readability by eliminating nested function calls. Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">const</span> result = value |> double |> addOne;
+    </div>
+    <div class="answer">
+      This is cleaner than <span class="keyword">addOne(double(value))</span>.
+      Currently requires Babel polyfill for browser support.
+    </div>
+
+    <h2>Node.js / Express (12 Questions)</h2>
+
+    <div class="question">1. What is the Event Loop?</div>
+    <div class="answer">
+      The event loop is Node.js's mechanism for handling asynchronous operations
+      in a single-threaded environment. It continuously checks for pending
+      callbacks and executes them, using callback queues and microtasks. The
+      event loop enables Node.js to perform non-blocking I/O operations despite
+      JavaScript being single-threaded, by offloading operations to the system
+      kernel whenever possible and processing callbacks when operations
+      complete.
+    </div>
+
+    <div class="question">2. What are Streams & Buffers?</div>
+    <div class="answer">
+      Streams read or write data in chunks rather than loading everything into
+      memory at once, making them ideal for handling large files or real-time
+      data. There are four types: Readable, Writable, Duplex (both), and
+      Transform (modify data). Buffers temporarily store binary data between
+      streams or during I/O operations. Together they enable efficient memory
+      management by processing data piece by piece, preventing memory overflow
+      when working with large datasets or streaming operations.
+    </div>
+
+    <div class="question">3. What is Middleware in Express?</div>
+    <div class="answer">
+      Middleware functions have access to the request object (<span
+        class="keyword"
+        >req</span
+      >), response object (<span class="keyword">res</span>), and the next
+      middleware function (<span class="keyword">next</span>) in the
+      application's request-response cycle. They form the Express application
+      stack and can execute code, modify request/response objects, end the
+      request-response cycle, or call the next middleware. Types include
+      application-level, router-level, error-handling, built-in, and third-party
+      middleware. Example:
+    </div>
+    <div class="code-block">
+      app.use((<span class="keyword">req</span>,
+      <span class="keyword">res</span>, <span class="keyword">next</span>) =>
+      {<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;console.log(req.url);<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;next();<br />
+      });
+    </div>
+
+    <div class="question">4. What is Error Handling in Express?</div>
+    <div class="answer">
+      Error-handling middleware is defined with four parameters (<span
+        class="keyword"
+        >err, req, res, next</span
+      >) to distinguish it from regular middleware. It catches synchronous
+      errors automatically and async errors when passed to
+      <span class="keyword">next(err)</span>. Error handlers should be defined
+      last in the middleware stack to catch errors from all preceding middleware
+      and routes. Proper error handling includes logging errors, sending
+      appropriate status codes, and providing meaningful error messages while
+      hiding sensitive details in production.
+    </div>
+
+    <div class="question">5. What is JWT Authentication?</div>
+    <div class="answer">
+      JWT (JSON Web Token) authentication is a stateless authentication
+      mechanism where the server generates signed tokens containing user data
+      after successful login. The client stores the token (in localStorage or
+      httpOnly cookies) and includes it in the Authorization header (<span
+        class="keyword"
+        >Bearer token</span
+      >) for subsequent requests. The server verifies the token's signature
+      using a secret or public key without database queries per request. JWTs
+      contain three parts: header (algorithm), payload (claims/data), and
+      signature (verification). They enable scalable authentication across
+      distributed systems.
+    </div>
+
+    <div class="question">6. What is Redis Caching?</div>
+    <div class="answer">
+      Redis caching in Node.js involves storing frequent API responses or
+      computed data in Redis for speed improvement. By caching expensive
+      database queries or computation results, you dramatically reduce response
+      times and database load. Redis provides millisecond-level access times and
+      supports various data structures. Implement a caching strategy with
+      appropriate TTL (Time To Live) values and cache invalidation logic to
+      ensure data freshness while maximizing performance gains.
+    </div>
+
+    <div class="question">7. What is the File System Module?</div>
+    <div class="answer">
+      The built-in <span class="keyword">fs</span> module provides file system
+      operations with both synchronous and asynchronous methods. Key methods
+      include <span class="keyword">readFile/readFileSync</span> for reading
+      files, <span class="keyword">writeFile</span> for writing,
+      <span class="keyword">appendFile</span> for appending data,
+      <span class="keyword">unlink</span> for deletion, and
+      <span class="keyword">mkdir</span> for creating directories. Asynchronous
+      methods use callbacks or <span class="keyword">fs.promises</span> for
+      promise-based operations. Streams handle large files efficiently without
+      loading entire contents into memory, making them ideal for processing big
+      files or real-time data.
+    </div>
+
+    <div class="question">8. What is the Cluster Module & Scaling?</div>
+    <div class="answer">
+      The cluster module enables horizontal scaling by creating child processes
+      (workers) that share the same server port, utilizing all CPU cores. The
+      master process spawns workers, distributes incoming connections using
+      round-robin or OS-based load balancing, and automatically restarts crashed
+      workers. This significantly improves throughput, reliability, and resource
+      utilization by running multiple application instances on a single machine,
+      each handling a portion of the load.
+    </div>
+
+    <div class="question">9. What is process.nextTick() vs setImmediate()?</div>
+    <div class="answer">
+      <span class="keyword">process.nextTick()</span> executes its callback
+      immediately after the current operation completes, before the event loop
+      continues to the next phase. This means it runs before any I/O events or
+      timers. <span class="keyword">setImmediate()</span> executes in the next
+      iteration of the event loop, after I/O events. Use
+      <span class="keyword">nextTick()</span> for operations that must complete
+      before continuing (though use sparingly to avoid blocking). Use
+      <span class="keyword">setImmediate()</span> to avoid blocking the event
+      loop, allowing I/O operations to proceed.
+    </div>
+
+    <div class="question">
+      10. What is PM2 and How Do You Use It for Production?
+    </div>
+    <div class="answer">
+      PM2 is a production process manager that keeps Node.js applications
+      running continuously with automatic crash restarts and clustering
+      capabilities. Features include zero-downtime reloads, automatic load
+      balancing across CPU cores, comprehensive log management, real-time
+      monitoring dashboard, and startup scripts for automatic application launch
+      on server reboot. Key commands:
+    </div>
+    <div class="code-block">
+      pm2 start app.js -i max<br />
+      pm2 reload app
+    </div>
+
+    <div class="question">11. Explain Async Iterators in Node.js</div>
+    <div class="answer">
+      Async iterators allow you to iterate over asynchronous data sources (like
+      streams, paginated APIs, or database cursors) using
+      <span class="keyword">for await...of</span> loops, processing chunks as
+      they arrive. They implement
+      <span class="keyword">Symbol.asyncIterator</span> yielding promises. This
+      provides cleaner code than event handlers for reading large files,
+      processing database cursors, or handling paginated endpoints. Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">for await</span> (<span class="keyword">const</span>
+      chunk <span class="keyword">of</span> readableStream) {<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;console.log(chunk);<br />
+      }
+    </div>
+
+    <div class="question">12. How Do You Integrate GraphQL with Express?</div>
+    <div class="answer">
+      Integrate GraphQL using Apollo Server for a complete implementation with
+      schema (typeDefs) and resolvers. Install
+      <span class="keyword">apollo-server-express</span>, create an ApolloServer
+      instance with your schema and resolvers, then apply it as middleware at
+      the <span class="keyword">/graphql</span> path. This enables GraphQL
+      queries with built-in introspection, subscriptions for real-time updates,
+      and efficient data fetching. Apollo Server provides a GraphQL playground
+      for testing queries and exploring the schema.
+    </div>
+
+    <h2>MongoDB (8 Questions)</h2>
+
+    <div class="question">1. What are Schema & Mongoose Models?</div>
+    <div class="answer">
+      Schemas define the structure, default values, and validation rules for
+      MongoDB documents using Mongoose. Models are constructors compiled from
+      schemas, providing an interface for creating, querying, updating, and
+      deleting documents. Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">const</span> User = mongoose.model('User',
+      <span class="keyword">new</span> Schema({ name: String }));
+    </div>
+
+    <div class="question">2. What are Aggregation & Pipeline?</div>
+    <div class="answer">
+      The aggregation framework processes data through a pipeline of stages,
+      transforming documents as they pass through. It's used for grouping data,
+      sorting results, computing calculations, filtering, and transforming
+      document structure. Each stage performs an operation like
+      <span class="keyword">$match</span> (filter),
+      <span class="keyword">$group</span> (aggregate),
+      <span class="keyword">$sort</span> (order),
+      <span class="keyword">$project</span> (reshape), or
+      <span class="keyword">$lookup</span> (join). Aggregation pipelines are
+      powerful for complex data analysis and reporting.
+    </div>
+
+    <div class="question">3. What are Transactions in MongoDB?</div>
+    <div class="answer">
+      MongoDB transactions ensure atomicity across multiple operations, meaning
+      all operations succeed together or all fail together (ACID compliance).
+      Use <span class="keyword">session.startTransaction()</span> to begin,
+      perform operations within the session, then commit with
+      <span class="keyword">session.commitTransaction()</span> or abort with
+      <span class="keyword">session.abortTransaction()</span>. Transactions are
+      essential for maintaining data consistency when updating multiple
+      documents or collections that must remain synchronized, such as
+      transferring money between accounts or updating inventory with order
+      creation.
+    </div>
+
+    <div class="question">4. What is Indexing and Performance?</div>
+    <div class="answer">
+      Indexes improve query performance by creating data structures that allow
+      MongoDB to quickly locate documents without scanning entire collections.
+      Common index types include single field, compound (multiple fields), text
+      (full-text search), and geospatial indexes. While indexes speed up reads,
+      they slow down writes and consume storage. Example:
+    </div>
+    <div class="code-block">
+      UserSchema.index({ email: 1 });
+    </div>
+
+    <div class="question">5. What is MongoDB vs SQL?</div>
+    <div class="answer">
+      <span class="important">MongoDB</span> is a document-based NoSQL database
+      with flexible schemas, storing data as JSON-like documents. It excels at
+      horizontal scaling, handling unstructured data, and rapid development with
+      schema flexibility. <span class="important">SQL</span> databases (MySQL,
+      PostgreSQL) are relational with structured schemas, using tables with
+      defined relationships via foreign keys. They enforce strict data
+      integrity, support complex joins, and provide ACID guarantees. Choose
+      MongoDB for flexibility and scale; SQL for complex relationships and
+      strict consistency requirements.
+    </div>
+
+    <div class="question">6. What is MongoDB Sharding and When to Use It?</div>
+    <div class="answer">
+      Sharding is horizontal scaling that distributes data across multiple
+      servers (shards) based on a shard key. Each shard holds a subset of data,
+      allowing MongoDB to handle massive datasets and high throughput. Use
+      sharding when your dataset exceeds multiple terabytes, you need to scale
+      beyond a single server's capacity, or you have high write/read loads that
+      can't be handled by replication alone. Sharding adds complexity, so
+      implement it only when truly needed.
+    </div>
+
+    <div class="question">7. Explain Change Streams in MongoDB</div>
+    <div class="answer">
+      Change Streams provide real-time event streaming for data changes,
+      allowing applications to react to inserts, updates, deletes, and other
+      database operations as they occur. They're ideal for building reactive
+      applications, maintaining caches, implementing audit logs, or triggering
+      business logic. Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">const</span> changeStream = collection.watch();<br />
+      changeStream.on('change', (change) => { ... });
+    </div>
+
+    <div class="question">
+      8. How Does MongoDB Atlas Handle Backups and Security?
+    </div>
+    <div class="answer">
+      MongoDB Atlas, the fully managed cloud database service, provides
+      comprehensive backup and security features.
+      <span class="important">Automated snapshots</span> create point-in-time
+      backups with configurable retention policies.
+      <span class="important">Encryption at rest</span> uses AES-256 encryption
+      for stored data. <span class="important">VPC peering</span> enables
+      private network connections.
+      <span class="important">Role-based access control</span> (RBAC) manages
+      user permissions granularly. Additional features include network
+      isolation, IP whitelisting, audit logging, and compliance certifications.
+    </div>
+
+    <h2>React (12 Questions)</h2>
+
+    <div class="question">1. What are Hooks?</div>
+    <div class="answer">
+      Hooks are functions that enable state and React features in function
+      components without using classes. Common hooks include: <br /><br />
+
+      <span class="keyword">useState</span> - for managing component state
+      <br />
+      <code>const [count, setCount] = useState(0);</code> <br /><br />
+
+      <span class="keyword">useEffect</span> - for side effects and lifecycle
+      management (like API calls, subscriptions, and DOM updates) <br />
+      <code>
+        useEffect(() => { <br />
+        &nbsp;&nbsp;fetchData(); <br />
+        &nbsp;&nbsp;return () => cleanup(); <br />
+        }, [dependency]);
+      </code>
+      <br /><br />
+
+      <span class="keyword">useContext</span> - for consuming context values
+      without prop drilling <br />
+      <code>const theme = useContext(ThemeContext);</code> <br /><br />
+
+      <span class="keyword">useReducer</span> - for complex state logic similar
+      to Redux patterns <br />
+      <code>const [state, dispatch] = useReducer(reducer, initialState);</code>
+      <br /><br />
+
+      <span class="keyword">useCallback</span> - for memoizing functions to
+      prevent unnecessary re-renders <br />
+      <code>
+        const handleClick = useCallback(() => { <br />
+        &nbsp;&nbsp;doSomething(a, b); <br />
+        }, [a, b]);
+      </code>
+      <br /><br />
+
+      <span class="keyword">useMemo</span> - for memoizing expensive
+      calculations
+      <br />
+      <code>
+        const expensiveValue = useMemo(() => <br />
+        &nbsp;&nbsp;computeExpensive(data), [data]);
+      </code>
+      <br /><br />
+
+      <span class="keyword">useRef</span> - for mutable references that persist
+      across renders without triggering re-renders (often used for DOM access)
+      <br />
+      <code>
+        const inputRef = useRef(null); <br />
+        inputRef.current.focus();
+      </code>
+      <br /><br />
+
+      <strong>Additional hooks include:</strong> <br /><br />
+
+      <span class="keyword">useLayoutEffect</span> - for synchronous DOM
+      mutations
+      <br />
+      <code>
+        useLayoutEffect(() => { <br />
+        &nbsp;&nbsp;measureElement(); <br />
+        }, []);
+      </code>
+      <br /><br />
+
+      <span class="keyword">useImperativeHandle</span> - for customizing ref
+      exposure to parent components <br />
+      <code>
+        useImperativeHandle(ref, () => ({ <br />
+        &nbsp;&nbsp;focus: () => inputRef.current.focus() <br />
+        }));
+      </code>
+      <br /><br />
+
+      <span class="keyword">useDebugValue</span> - for custom hook debugging in
+      React DevTools <br />
+      <code>useDebugValue(isOnline ? 'Online' : 'Offline');</code> <br /><br />
+
+      <strong>Custom Hook Example:</strong> <br />
+      <code>
+        function useLocalStorage(key, initialValue) { <br />
+        &nbsp;&nbsp;const [value, setValue] = useState(() => { <br />
+        &nbsp;&nbsp;&nbsp;&nbsp;const stored = localStorage.getItem(key); <br />
+        &nbsp;&nbsp;&nbsp;&nbsp;return stored ? JSON.parse(stored) :
+        initialValue;
+        <br />
+        &nbsp;&nbsp;}); <br />
+        &nbsp;&nbsp;useEffect(() => { <br />
+        &nbsp;&nbsp;&nbsp;&nbsp;localStorage.setItem(key,
+        JSON.stringify(value));
+        <br />
+        &nbsp;&nbsp;}, [key, value]); <br />
+        &nbsp;&nbsp;return [value, setValue]; <br />
+        }
+      </code>
+      <br /><br />
+
+      <strong>Rules of Hooks:</strong> Hooks must be called at the top level of
+      components and only from React functions, not regular JavaScript functions
+      or inside loops, conditions, or nested functions.
+    </div>
+
+    <div class="question">2. What is useEffect vs useLayoutEffect?</div>
+    <div class="answer">
+      <span class="keyword">useEffect</span> runs asynchronously after the
+      render is committed to the screen and the browser has painted, making it
+      suitable for most side effects like data fetching, subscriptions, or
+      logging that don't require synchronous DOM access.
+      <span class="keyword">useLayoutEffect</span> runs synchronously after DOM
+      mutations but before the browser paints, blocking visual updates until
+      complete. Use <span class="keyword">useLayoutEffect</span> when you need
+      to read layout measurements or synchronously re-render to avoid visual
+      flickering. In most cases, <span class="keyword">useEffect</span> is the
+      right choice for better performance.
+    </div>
+
+    <div class="question">3. What is Context API vs Redux?</div>
+    <div class="answer">
+      <span class="important">Context API</span> is built into React for sharing
+      simple global state (like theme, authentication, or user preferences)
+      across components without prop drilling, using the Provider/Consumer
+      pattern. It's lightweight and sufficient for simpler state management
+      needs. <span class="important">Redux</span> offers centralized state
+      management with powerful features like time-travel debugging, middleware
+      support (thunks, sagas for async operations), predictable state updates
+      via pure reducers, and excellent DevTools. Use Context API for simple,
+      localized state sharing; Redux for complex state logic, multiple sources
+      of state updates, or when you need middleware capabilities.
+    </div>
+
+    <div class="question">4. What are Custom Hooks?</div>
+    <div class="answer">
+      Custom Hooks encapsulate reusable logic using built-in hooks, allowing you
+      to extract component logic into reusable functions. They enable code
+      sharing between components without adding complexity or changing component
+      hierarchy. Custom hooks follow the naming convention
+      <span class="keyword">use...</span> (e.g., useAuth, useFetch,
+      useLocalStorage) and can call other hooks. They're ideal for abstracting
+      common patterns like data fetching, form handling, or subscriptions.
+    </div>
+
+    <div class="question">5. What is Memoization & Optimization?</div>
+    <div class="answer">
+      Memoization prevents unnecessary renders and computations in React
+      applications. Use <span class="keyword">useMemo</span> to cache expensive
+      computations that depend on specific values. Use
+      <span class="keyword">useCallback</span> to memoize function references,
+      preventing child component re-renders when functions are passed as props.
+      Use <span class="keyword">React.memo</span> to prevent component
+      re-renders when props haven't changed. These optimizations should be
+      applied judiciously where performance bottlenecks exist, not everywhere,
+      as premature optimization can make code more complex without significant
+      benefits.
+    </div>
+
+    <div class="question">6. What is React Suspense & Lazy Loading?</div>
+    <div class="answer">
+      React Suspense enables code-splitting and lazy component loading,
+      improving initial load times by splitting your application into smaller
+      chunks loaded on demand.
+      <span class="keyword">React.lazy()</span> dynamically imports components,
+      while <span class="keyword">Suspense</span> provides a fallback UI (like a
+      loading spinner) while the component loads. This is particularly effective
+      for route-based code splitting, where each route loads only its required
+      code. Suspense can also work with data fetching libraries for a unified
+      loading experience.
+    </div>
+
+    <div class="question">
+      7. What are Controlled vs Uncontrolled Components?
+    </div>
+    <div class="answer">
+      <span class="important">Controlled components</span> have their value
+      managed by React state, making the React state the "single source of
+      truth." Every change triggers a state update and re-render, giving you
+      full control over the input value.
+      <span class="important">Uncontrolled components</span> maintain their own
+      internal state, with React accessing values through refs when needed. Use
+      controlled components for forms requiring validation, conditional inputs,
+      or instant feedback. Use uncontrolled components for simple forms or when
+      integrating with non-React code.
+    </div>
+
+    <div class="question">8. What are Error Boundaries?</div>
+    <div class="answer">
+      Error Boundaries catch JavaScript errors in their child component tree,
+      log errors, and display a fallback UI instead of crashing the entire
+      application. They're implemented using class components with
+      <span class="keyword">componentDidCatch()</span> and
+      <span class="keyword">static getDerivedStateFromError()</span> lifecycle
+      methods. Error boundaries don't catch errors in event handlers,
+      asynchronous code, or server-side rendering. They're essential for
+      graceful error handling in production applications.
+    </div>
+
+    <div class="question">9. What is React Router v6?</div>
+    <div class="answer">
+      React Router v6 provides element-based routing with improved hooks like
+      <span class="keyword">useNavigate</span> for programmatic navigation,
+      <span class="keyword">useParams</span> for accessing URL parameters, and
+      <span class="keyword">useLocation</span> for accessing location state. v6
+      uses a simpler API with nested routes, relative paths, and better
+      TypeScript support compared to previous versions. It emphasizes
+      declarative routing and makes common patterns easier to implement.
+    </div>
+
+    <div class="question">10. What are React Server Components (RSC)?</div>
+    <div class="answer">
+      React Server Components run exclusively on the server with no client
+      hydration, reducing JavaScript bundle size and improving performance. They
+      can directly access backend resources like databases or file systems.
+      Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">async function</span> Page() {<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">const</span> data =
+      <span class="keyword">await</span> fetch(...);<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span>
+      &lt;div&gt;{data}&lt;/div&gt;;<br />
+      }
+    </div>
+
+    <div class="question">11. Explain useTransition and useDeferredValue</div>
+    <div class="answer">
+      <span class="keyword">useTransition</span> marks state updates as
+      low-priority "transitions," allowing React to keep the UI responsive
+      during expensive updates. It returns an
+      <span class="keyword">isPending</span> flag and
+      <span class="keyword">startTransition</span> function.
+      <span class="keyword">useDeferredValue</span> returns a deferred version
+      of a value that lags behind during updates. Both enable better user
+      experience by prioritizing urgent updates (like typing) over less urgent
+      ones (like filtering large lists). Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">const</span> [isPending, startTransition] =
+      useTransition();<br />
+      startTransition(() => setTab('posts'));
+    </div>
+
+    <div class="question">
+      12. How Do You Use TanStack Query for Data Fetching?
+    </div>
+    <div class="answer">
+      TanStack Query (formerly React Query) simplifies data fetching with
+      built-in caching, background updates, and automatic refetching. It manages
+      server state declaratively, eliminating boilerplate for loading states,
+      errors, and cache invalidation. Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">const</span> { data, isLoading } = useQuery({<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;queryKey: ['todos'],<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;queryFn: fetchTodos<br />
+      });
+    </div>
+
+    <h2>MERN Integration (29 Questions)</h2>
+
+    <div class="question">1. What is Express + MongoDB Connection?</div>
+    <div class="answer">
+      Connect Express with MongoDB using Mongoose for schema-based modeling with
+      built-in validation, type casting, and query building. Mongoose provides a
+      straightforward way to model application data, enforce schemas, and
+      interact with MongoDB using an elegant API. The connection is established
+      using <span class="keyword">mongoose.connect()</span> with connection
+      string and options, typically in your server's entry file before starting
+      the Express server.
+    </div>
+
+    <div class="question">2. What is React + Node API Integration?</div>
+    <div class="answer">
+      Integrate React frontend with Node.js backend using HTTP clients like
+      Axios for making API requests. Axios provides interceptors for handling
+      authentication tokens, errors, and request/response transformations
+      globally. Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">const</span> API = axios.create({ baseURL:
+      'http://localhost:5000/api' });
+    </div>
+
+    <div class="question">3. What is JWT Authentication Flow?</div>
+    <div class="answer">
+      The JWT authentication flow follows these steps: Server generates a signed
+      token containing user data after successful login. Client stores the token
+      (in localStorage, sessionStorage, or httpOnly cookies). Client includes
+      the token in the Authorization header (<span class="keyword"
+        >Bearer token</span
+      >) for subsequent requests. Server verifies the token's signature and
+      extracts user data for authorization checks. This stateless approach
+      scales well and eliminates server-side session storage.
+    </div>
+
+    <div class="question">4. What is the Folder Structure for MERN?</div>
+    <div class="answer">
+      A well-organized MERN folder structure separates concerns clearly.
+      <span class="important">Client folder</span> contains React code organized
+      into components (reusable UI), pages (route components), services (API
+      calls), hooks (custom hooks), and context (global state).
+      <span class="important">Server folder</span> contains Node/Express code
+      with routes (endpoint definitions), controllers (request handlers), models
+      (Mongoose schemas), middleware (request processing), and config
+      (configuration files). This structure promotes maintainability and
+      scalability.
+    </div>
+
+    <div class="question">5. What is State Management (Redux/Context)?</div>
+    <div class="answer">
+      Choose between Context API and Redux based on complexity. Use
+      <span class="important">Context</span> for simple state like
+      authentication, theme, or user preferences that doesn't update frequently.
+      Use <span class="important">Redux</span> for complex state with frequent
+      updates, multiple sources of changes, or when you need middleware for
+      async operations and logging. Both can coexist in an application, using
+      Context for simpler state and Redux for complex application state.
+    </div>
+
+    <div class="question">6. What is Error Handling and Logging?</div>
+    <div class="answer">
+      Implement centralized error handling with custom error classes and a
+      global error handler middleware. Use logging libraries like Winston for
+      structured logging with different severity levels (error, warn, info,
+      debug). Log errors with context (user ID, request ID, timestamp) for
+      debugging. In production, send errors to monitoring services like Sentry.
+      On the client, implement error boundaries and global error handlers for
+      unhandled promise rejections.
+    </div>
+
+    <div class="question">7. What is CORS Configuration?</div>
+    <div class="answer">
+      CORS (Cross-Origin Resource Sharing) must be configured to allow your
+      frontend to communicate with your backend when they're on different
+      domains or ports. Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">const</span> corsOptions = { origin:
+      process.env.CLIENT_URL, credentials: true };<br />
+      app.use(cors(corsOptions));
+    </div>
+
+    <div class="question">8. What is Environment Variables Management?</div>
+    <div class="answer">
+      Store sensitive configuration in <span class="keyword">.env</span> files,
+      never commit them to version control. Use
+      <span class="keyword">dotenv</span> package to load variables. Maintain
+      separate <span class="keyword">.env.development</span>,
+      <span class="keyword">.env.production</span>, and
+      <span class="keyword">.env.test</span> files. Include
+      <span class="keyword">.env.example</span> with dummy values in version
+      control as documentation. Example:
+    </div>
+    <div class="code-block">
+      NODE_ENV=development<br />
+      PORT=5000<br />
+      MONGO_URI=mongodb://localhost:27017/myapp
+    </div>
+
+    <div class="question">9. What is File Upload with Multer?</div>
+    <div class="answer">
+      Multer is Express middleware for handling
+      <span class="keyword">multipart/form-data</span> (file uploads). It
+      provides configuration for storage destination, filename generation, file
+      filtering (by type/size), and field limits. Multer stores files to disk or
+      memory, making them available via <span class="keyword">req.file</span> or
+      <span class="keyword">req.files</span>. Implement validation for file
+      types, sizes, and virus scanning for security.
+    </div>
+
+    <div class="question">10. What is Pagination Implementation?</div>
+    <div class="answer">
+      Implement pagination to handle large datasets efficiently by limiting
+      results per page. Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">const</span> page = parseInt(req.query.page) ||
+      1;<br />
+      <span class="keyword">const</span> limit = 10;<br />
+      <span class="keyword">const</span> skip = (page - 1) * limit;<br />
+      <span class="keyword">const</span> products =
+      <span class="keyword">await</span> Product.find().skip(skip).limit(limit);
+    </div>
+
+    <div class="question">
+      11. What is Real-time Communication with Socket.IO?
+    </div>
+    <div class="answer">
+      Socket.IO enables bidirectional, real-time communication between clients
+      and server using WebSockets (with fallbacks). It's perfect for chat
+      applications, live notifications, collaborative editing, or real-time
+      dashboards. Socket.IO handles connection management, room-based
+      broadcasting, and automatic reconnection. It simplifies real-time features
+      with an event-driven API on both client and server.
+    </div>
+
+    <div class="question">
+      12. What is Input Validation with Express Validator?
+    </div>
+    <div class="answer">
+      Express Validator provides middleware for validating and sanitizing user
+      input, preventing security vulnerabilities. Chain validation rules for
+      each field, checking format, length, type, and custom logic. Example:
+    </div>
+    <div class="code-block">
+      body('email').isEmail().normalizeEmail(),<br />
+      body('password').isLength({ min: 6 })
+    </div>
+
+    <div class="question">13. What is Database Seeding?</div>
+    <div class="answer">
+      Database seeding populates your database with initial or test data. Create
+      seeder scripts that insert sample users, products, or other data. Useful
+      for development, testing, and demonstrations. Example commands:
+    </div>
+    <div class="code-block">
+      node seeder.js <span style="color: #16a085;"># Import data</span><br />
+      node seeder.js -d <span style="color: #16a085;"># Delete data</span>
+    </div>
+
+    <div class="question">14. What is API Testing with Jest and Supertest?</div>
+    <div class="answer">
+      Test your API endpoints using Jest (testing framework) and Supertest (HTTP
+      assertion library). Write integration tests that verify endpoints return
+      correct status codes, data structures, and handle errors properly.
+      Example:
+    </div>
+    <div class="code-block">
+      it('should register a new user', <span class="keyword">async</span> () =>
+      {<br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">await</span>
+      request(app).post('/api/auth/register').send(userData).expect(201);<br />
+      });
+    </div>
+
+    <div class="question">15. What is Authentication vs Authorization?</div>
+    <div class="answer">
+      <span class="important">Authentication</span> verifies identity (who you
+      are) through credentials like username/password, tokens, or biometrics,
+      answering "Are you who you claim to be?"
+      <span class="important">Authorization</span> determines permissions (what
+      you can do) after authentication, controlling access to resources based on
+      roles and permissions. Authentication happens first during login;
+      authorization checks occur for each protected resource access. Both are
+      essential for secure applications.
+    </div>
+
+    <div class="question">16. What are Refresh Tokens?</div>
+    <div class="answer">
+      Implement a dual-token system with short-lived access tokens (15 minutes)
+      for API authentication and long-lived refresh tokens (7 days) stored in
+      httpOnly cookies. When the access token expires, use the refresh token to
+      obtain a new access token without requiring re-login. This balances
+      security (short-lived tokens reduce risk if compromised) with user
+      experience (users don't need to frequently log in).
+    </div>
+
+    <div class="question">17. What is Middleware in Express?</div>
+    <div class="answer">
+      Express middleware types include
+      <span class="important">application-level</span> (bound to app instance),
+      <span class="important">router-level</span> (bound to router instance),
+      <span class="important">error-handling</span> (four parameters),
+      <span class="important">built-in</span> (express.json, express.static),
+      <span class="important">third-party</span> (cors, helmet), and
+      <span class="important">custom</span> middleware. Each serves specific
+      purposes in the request-response pipeline.
+    </div>
+
+    <div class="question">18. What is MongoDB Query Optimization?</div>
+    <div class="answer">
+      Optimize MongoDB queries using indexes on frequently queried fields,
+      projection to select only needed fields,
+      <span class="keyword">lean()</span> to return plain JavaScript objects
+      instead of Mongoose documents, avoiding N+1 queries with
+      <span class="keyword">populate()</span>, and aggregation pipelines for
+      complex data transformations. Monitor slow queries using MongoDB profiling
+      and explain plans to identify bottlenecks.
+    </div>
+
+    <div class="question">19. What are Security Best Practices?</div>
+    <div class="answer">
+      Implement multiple security layers: Use Helmet to set secure HTTP headers.
+      Implement rate limiting to prevent brute-force attacks. Always use HTTPS
+      in production. Set secure, httpOnly flags on cookies. Use bcrypt for
+      password hashing (never store plain text). Validate and sanitize all user
+      input. Keep JWT secrets strong and rotate them. Update dependencies
+      regularly to patch vulnerabilities. Implement proper CORS configuration.
+      Use environment variables for sensitive data.
+    </div>
+
+    <div class="question">20. What is Caching with Redis?</div>
+    <div class="answer">
+      Cache frequently accessed data in Redis to reduce database load and
+      improve response times. Set appropriate TTL (Time To Live) values.
+      Example:
+    </div>
+    <div class="code-block">
+      redisClient.setex(key, 300, JSON.stringify(data));
+      <span style="color: #16a085;">// 5 minutes</span>
+    </div>
+
+    <div class="question">21. What is SQL vs NoSQL?</div>
+    <div class="answer">
+      <span class="important">SQL</span> databases (MySQL, PostgreSQL) use
+      relational models with fixed schemas, support complex queries with joins,
+      provide strict data integrity with ACID properties, and scale vertically.
+      <span class="important">NoSQL</span> databases (MongoDB, Redis) offer
+      flexible schemas, horizontal scalability, various data models (document,
+      key-value, graph), and sacrifice some ACID for performance and scale.
+      Choose SQL for complex relationships and strict consistency; NoSQL for big
+      data, rapid development, and massive scale.
+    </div>
+
+    <div class="question">22. What is Cloud File Upload?</div>
+    <div class="answer">
+      Use cloud storage services like AWS S3 for scalable file storage or
+      Cloudinary for image/video management with automatic transformations
+      (resizing, cropping, optimization). Cloud storage offers better
+      scalability, CDN integration, and reduces server load compared to local
+      file storage. Implement signed URLs for secure uploads and downloads.
+    </div>
+
+    <div class="question">23. What is React Context API vs Redux?</div>
+    <div class="answer">
+      Context API is simpler and sufficient for basic state sharing across
+      components without prop drilling. Redux provides more structure with
+      actions, reducers, and middleware, better debugging tools, and more
+      predictable state management for complex applications. Context is
+      built-in; Redux requires additional dependencies. For most MERN apps,
+      start with Context and add Redux only if complexity demands it.
+    </div>
+
+    <div class="question">24. What is Search Implementation?</div>
+    <div class="answer">
+      Implement search using MongoDB text indexes for basic full-text search.
+      Create text indexes on searchable fields, then query with
+      <span class="keyword">$text</span> operator. Example:
+    </div>
+    <div class="code-block">
+      productSchema.index({ name: 'text', description: 'text' });<br />
+      Product.find({ $text: { $search: query } });
+    </div>
+
+    <div class="question">25. What is Deployment Strategy?</div>
+    <div class="answer">
+      Deploy MERN applications using platforms like Heroku (full-stack), Vercel
+      (frontend) with Railway/Render (backend), or containerize with Docker for
+      cloud deployment. Use MongoDB Atlas for managed database hosting.
+      Implement HTTPS, configure environment variables, enable caching, set up
+      CI/CD pipelines, and implement logging and monitoring for production
+      applications.
+    </div>
+
+    <div class="question">26. What is Middleware Chaining?</div>
+    <div class="answer">
+      Chain multiple middleware functions to handle authentication,
+      authorization, validation, and business logic sequentially. Example:
+    </div>
+    <div class="code-block">
+      router.post('/products', authenticate, authorize('admin'),
+      validateProduct, createProduct);
+    </div>
+
+    <div class="question">
+      27. How Do You Containerize a MERN App with Docker?
+    </div>
+    <div class="answer">
+      Create multi-stage Dockerfiles for both frontend (Node build, Nginx serve)
+      and backend (Node runtime). Use
+      <span class="keyword">docker-compose.yml</span> to orchestrate MongoDB,
+      Express backend, and React frontend containers. Define networks for
+      container communication, volumes for data persistence, and environment
+      variables for configuration. This ensures consistent environments across
+      development, staging, and production.
+    </div>
+
+    <div class="question">28. Explain TypeScript Integration in MERN</div>
+    <div class="answer">
+      Add TypeScript to MERN stack: Install
+      <span class="keyword">@types/node</span>,
+      <span class="keyword">@types/express</span> for backend. Define Mongoose
+      schemas as TypeScript interfaces for type safety. Use
+      <span class="keyword">create-react-app --template typescript</span> for
+      frontend. TypeScript catches errors at compile time, improves code
+      documentation, enables better IDE support, and makes refactoring safer.
+    </div>
+
+    <div class="question">29. What CI/CD Tools Do You Use for MERN?</div>
+    <div class="answer">
+      Use GitHub Actions for continuous integration and deployment pipelines.
+      Configure workflows to lint code, run tests, build applications, and
+      deploy to Vercel (frontend) or Railway (backend) automatically on git
+      push. CI/CD ensures code quality, catches bugs early, and enables rapid,
+      reliable deployments.
+    </div>
+
+    <h2>Vue.js and Nuxt.js (26 Questions)</h2>
+
+    <div class="question">1. What is Vue 3 Composition API?</div>
+    <div class="answer">
+      The Composition API is a function-based API using
+      <span class="keyword">setup()</span> function, providing better code
+      organization and reusability. Use <span class="keyword">ref</span> for
+      reactive primitives, <span class="keyword">reactive</span> for reactive
+      objects, and <span class="keyword">computed</span> for derived state. The
+      Composition API offers better TypeScript support and makes logic reuse
+      easier than the Options API.
+    </div>
+
+    <div class="question">2. What is the Vue Reactivity System?</div>
+    <div class="answer">
+      Vue 3 uses Proxies for reactivity (Vue 2 used Object.defineProperty),
+      enabling better performance and fewer limitations. Proxies automatically
+      track dependencies and trigger updates when reactive data changes. This
+      system enables Vue's declarative rendering where the UI automatically
+      updates when state changes.
+    </div>
+
+    <div class="question">3. What are Vue Lifecycle Hooks?</div>
+    <div class="answer">
+      In Composition API, lifecycle hooks include
+      <span class="keyword">onMounted</span> (after component is inserted into
+      DOM), <span class="keyword">onUpdated</span> (after reactive state
+      changes), <span class="keyword">onUnmounted</span> (before component is
+      removed), <span class="keyword">onBeforeMount</span>,
+      <span class="keyword">onBeforeUpdate</span>, and
+      <span class="keyword">onBeforeUnmount</span>. These hooks allow you to
+      execute code at specific points in the component lifecycle.
+    </div>
+
+    <div class="question">4. What are Pinia vs Vuex?</div>
+    <div class="answer">
+      <span class="important">Pinia</span> is the recommended state management
+      solution for Vue 3, offering simplified syntax, better TypeScript support,
+      no mutations (just actions), automatic code splitting, and DevTools
+      support. <span class="important">Vuex</span> is the older solution with
+      modules, mutations, actions, and getters. Pinia is more intuitive and
+      modern, while Vuex requires more boilerplate but offers proven patterns
+      for large applications.
+    </div>
+
+    <div class="question">
+      5. What is Nuxt asyncData, useAsyncData, SSR vs SSG?
+    </div>
+    <div class="answer">
+      <span class="keyword">asyncData</span> was used in Nuxt 2 for fetching
+      data before component rendering.
+      <span class="keyword">useAsyncData</span> is the Nuxt 3 composable for
+      async data fetching with automatic reactivity.
+      <span class="important">SSR</span> (Server-Side Rendering) generates HTML
+      per request, ideal for dynamic content.
+      <span class="important">SSG</span> (Static Site Generation) pre-renders
+      pages at build time, perfect for content that doesn't change frequently.
+    </div>
+
+    <div class="question">6. What is Vue.js?</div>
+    <div class="answer">
+      Vue.js is a progressive JavaScript framework for building user interfaces.
+      It features reactive data binding where changes automatically update the
+      DOM, component-based architecture for reusable UI elements, virtual DOM
+      for efficient updates, and Single File Components (.vue files) that
+      encapsulate template, script, and styles. Vue is incrementally adoptable,
+      meaning you can use as much or as little as needed.
+    </div>
+
+    <div class="question">7. What are Vue.js Lifecycle Hooks?</div>
+    <div class="answer">
+      Vue lifecycle includes <span class="important">Creation phase</span> with
+      beforeCreate (before initialization) and created (after reactive data
+      setup), <span class="important">Mounting phase</span> with beforeMount
+      (before DOM insertion) and mounted (after DOM insertion),
+      <span class="important">Updating phase</span> with beforeUpdate and
+      updated, and <span class="important">Destruction phase</span> with
+      beforeUnmount and unmounted.
+    </div>
+
+    <div class="question">8. What is Vue.js Data Binding?</div>
+    <div class="answer">
+      Vue provides multiple binding syntaxes: Text interpolation with
+      <span class="keyword">{{ message }}</span>, attribute binding with
+      <span class="keyword">:id</span> or <span class="keyword">v-bind</span>,
+      event binding with <span class="keyword">@click</span> or
+      <span class="keyword">v-on</span>, and two-way binding with
+      <span class="keyword">v-model</span> for form inputs. These bindings
+      create reactive connections between data and the DOM.
+    </div>
+
+    <div class="question">9. What are Vue.js Directives?</div>
+    <div class="answer">
+      Directives are special attributes with the v- prefix.
+      <span class="keyword">v-if</span> conditionally renders elements,
+      <span class="keyword">v-for</span> renders lists,
+      <span class="keyword">v-model</span> creates two-way bindings,
+      <span class="keyword">v-bind</span> binds attributes,
+      <span class="keyword">v-on</span> attaches event listeners,
+      <span class="keyword">v-show</span> toggles visibility with CSS, and
+      <span class="keyword">v-html</span> renders raw HTML (use carefully for
+      XSS).
+    </div>
+
+    <div class="question">10. What are Vue.js Components?</div>
+    <div class="answer">
+      Components are reusable Vue instances with their own template, data,
+      methods, and lifecycle. Single File Components (.vue) encapsulate template
+      (HTML), script (JavaScript), and style (CSS) in one file with optional
+      scoped styling. Components communicate through props (parent to child),
+      events (child to parent), and provide/inject for deep hierarchy
+      communication.
+    </div>
+
+    <div class="question">11. What are Props and Events?</div>
+    <div class="answer">
+      <span class="important">Props</span> pass data from parent to child
+      components, defined with type validation and defaults. Data flows downward
+      in the component tree. <span class="important">Events</span> allow
+      children to communicate with parents using
+      <span class="keyword">$emit</span>, triggering custom events that parents
+      can listen to. This creates a clear, unidirectional data flow pattern.
+    </div>
+
+    <div class="question">12. What is Vuex State Management?</div>
+    <div class="answer">
+      Vuex provides centralized state management with four core concepts:
+      <span class="important">State</span> is the single source of truth for
+      application data. <span class="important">Getters</span> are computed
+      properties for state. <span class="important">Mutations</span> are
+      synchronous functions that modify state.
+      <span class="important">Actions</span> are asynchronous operations that
+      commit mutations. Vuex enforces a unidirectional data flow pattern.
+    </div>
+
+    <div class="question">13. What is Vue Router?</div>
+    <div class="answer">
+      Vue Router enables client-side routing for single-page applications.
+      Define routes with path, component, and optional parameters. Example:
+    </div>
+    <div class="code-block">
+      { path: '/user/:id', component: User }
+    </div>
+    <div class="answer">
+      Router supports nested routes, navigation guards, lazy loading, and
+      programmatic navigation.
+    </div>
+
+    <div class="question">14. What is Vue 3 Composition API?</div>
+    <div class="answer">
+      Composition API organizes logic by feature rather than option type. The
+      <span class="keyword">setup()</span> function runs before component
+      creation. Example:
+    </div>
+    <div class="code-block">
+      setup() { <br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">const</span> count = ref(0);
+      <br />
+      &nbsp;&nbsp;&nbsp;&nbsp;onMounted(() => console.log('Mounted')); <br />
+      }
+    </div>
+
+    <div class="question">15. What are Computed Properties vs Methods?</div>
+    <div class="answer">
+      <span class="important">Computed properties</span> are cached based on
+      their dependencies and only re-evaluate when dependencies change, making
+      them efficient for expensive operations.
+      <span class="important">Methods</span> run every time they're called,
+      regardless of whether inputs changed. Use computed for derived data that
+      depends on reactive sources; use methods for actions or non-reactive
+      logic.
+    </div>
+
+    <div class="question">16. What are Vue.js Watchers?</div>
+    <div class="answer">
+      Watchers observe reactive data and execute functions when it changes,
+      ideal for asynchronous operations or side effects. Example:
+    </div>
+    <div class="code-block">
+      watch: { <br />
+      &nbsp;&nbsp;&nbsp;&nbsp;question(newQ) { <br />
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword"
+        >if</span
+      >
+      (newQ.includes('?')) <span class="keyword">this</span>.getAnswer(); <br />
+      &nbsp;&nbsp;&nbsp;&nbsp;} <br />
+      }
+    </div>
+
+    <div class="question">17. What are Vue.js Slots?</div>
+    <div class="answer">
+      Slots enable content distribution, allowing parent components to pass
+      content into child component templates. Named slots provide multiple
+      content insertion points. Scoped slots pass data from child to parent.
+      Example:
+    </div>
+    <div class="code-block">
+      &lt;slot&gt;&lt;/slot&gt;
+      <span style="color: #16a085;"
+        >&lt;!-- Parent: &lt;card&gt;&lt;h1&gt;Content&lt;/h1&gt;&lt;/card&gt;
+        --&gt;</span
+      >
+    </div>
+
+    <div class="question">18. What are Mixins vs Composition Functions?</div>
+    <div class="answer">
+      <span class="important">Mixins</span> are the legacy approach for sharing
+      logic across components, but they can cause naming conflicts and make code
+      origin unclear.
+      <span class="important">Composition functions</span> (composables) are the
+      modern approach, offering better type safety, explicit source of logic, no
+      naming conflicts, and better code organization. Always prefer composables
+      in new Vue 3 projects.
+    </div>
+
+    <div class="question">19. What is Vue.js Performance Optimization?</div>
+    <div class="answer">
+      Optimize Vue applications with <span class="keyword">v-show</span> instead
+      of <span class="keyword">v-if</span> for frequently toggled elements, use
+      unique <span class="keyword">:key</span> attributes in lists, implement
+      lazy loading for routes and components, use virtual scrolling for long
+      lists, avoid reactive data for large static datasets, and implement proper
+      component memoization with computed properties.
+    </div>
+
+    <div class="question">20. What is Vue.js Testing?</div>
+    <div class="answer">
+      Test Vue components using Jest (test runner) and Vue Test Utils (official
+      testing library). Test component rendering, user interactions, prop
+      updates, event emissions, and computed properties. Write unit tests for
+      individual components and integration tests for component interactions.
+      Use snapshot testing for UI consistency.
+    </div>
+
+    <div class="question">21. What is Vue.js with Laravel Integration?</div>
+    <div class="answer">
+      Integrate Vue with Laravel using Laravel Mix for asset compilation, Axios
+      for API communication, and Laravel Sanctum for SPA authentication. Laravel
+      provides a seamless backend for Vue applications with API routes, CORS
+      configuration, and authentication. This combination creates powerful
+      full-stack applications with modern frontend and robust backend.
+    </div>
+
+    <div class="question">22. What is Vue 2 vs Vue 3?</div>
+    <div class="answer">
+      Vue 3 improvements include the Composition API for better logic
+      organization, support for multiple root elements in templates, better
+      TypeScript support, smaller bundle sizes (tree-shaking), improved
+      performance with Proxy-based reactivity, Fragments, Teleport, and Suspense
+      components. Vue 3 is the recommended version for new projects.
+    </div>
+
+    <div class="question">23. What are Vue.js Best Practices?</div>
+    <div class="answer">
+      Follow Vue best practices: Use PascalCase for component names, always
+      include <span class="keyword">:key</span> in v-for loops, use scoped
+      styles to prevent CSS conflicts, implement TypeScript for type safety,
+      write tests for critical components, use ESLint with Vue plugin, organize
+      by feature rather than file type, and follow the official Vue Style Guide.
+    </div>
+
+    <div class="question">24. What is Teleport in Vue 3?</div>
+    <div class="answer">
+      Teleport renders component content to a different location in the DOM
+      tree, useful for modals, tooltips, or notifications that need to escape
+      parent container constraints. Example:
+    </div>
+    <div class="code-block">
+      &lt;Teleport to="body"&gt;&lt;Modal /&gt;&lt;/Teleport&gt;
+    </div>
+
+    <div class="question">25. Explain Nuxt 3's Nitro Engine</div>
+    <div class="answer">
+      Nitro is Nuxt 3's universal server engine supporting SSR, SSG, API routes,
+      and hybrid rendering. It provides optimal performance through edge-side
+      rendering, automatic code splitting, and minimal overhead. Build with:
+    </div>
+    <div class="code-block">
+      nuxi build
+    </div>
+
+    <div class="question">
+      26. How Do You Use Nuxt Modules (e.g., @nuxt/content)?
+    </div>
+    <div class="answer">
+      Nuxt modules extend framework functionality. Install and configure in
+      <span class="keyword">nuxt.config.ts</span>. Example with content module:
+    </div>
+    <div class="code-block">
+      modules: ['@nuxt/content']<br />
+      &lt;ContentDoc /&gt;
+    </div>
+
+    <h2>Database Concepts (11 Questions)</h2>
+
+    <div class="question">1. What are Database Models?</div>
+    <div class="answer">
+      <span class="important">Hierarchical</span> models use tree structures
+      with parent-child relationships (XML databases).
+      <span class="important">Network</span> models use graph structures
+      allowing multiple parent-child relationships (CODASYL).
+      <span class="important">Relational</span> models organize data in tables
+      with relationships via primary and foreign keys (MySQL, PostgreSQL).
+      <span class="important">Object-Oriented</span> models store objects
+      directly with inheritance and methods (db4o, ObjectDB). Each model suits
+      different data relationship and access patterns.
+    </div>
+
+    <div class="question">2. What are Database Functions?</div>
+    <div class="answer">
+      Built-in database functions perform operations on data.
+      <span class="important">Aggregate functions</span> include COUNT, SUM,
+      AVG, MIN, and MAX for computing values across rows.
+      <span class="important">String functions</span> like CONCAT, SUBSTRING,
+      UPPER, and LOWER manipulate text.
+      <span class="important">Date/Time functions</span> such as NOW,
+      DATE_FORMAT, and DATEDIFF handle temporal data.
+      <span class="important">Mathematical functions</span> like ROUND, CEIL,
+      FLOOR, and ABS perform calculations.
+      <span class="important">Conditional functions</span> including IF, CASE,
+      and COALESCE handle logic. Functions can be used in SELECT, WHERE, and
+      HAVING clauses for data transformation and calculations.
+    </div>
+
+    <div class="question">3. What is Normalization vs Denormalization?</div>
+    <div class="answer">
+      <span class="important">Normalization</span> organizes data into multiple
+      related tables (1NF, 2NF, 3NF, BCNF) to eliminate redundancy, reduce
+      update anomalies, and ensure data integrity. This approach requires joins
+      for queries but maintains data consistency.
+      <span class="important">Denormalization</span> intentionally introduces
+      redundancy by combining tables to improve read performance and reduce
+      joins, trading storage space and update complexity for faster queries. The
+      choice depends on whether your application is read-heavy (denormalize) or
+      write-heavy (normalize), and the importance of data consistency versus
+      performance.
+    </div>
+
+    <div class="question">4. What are Database Views?</div>
+    <div class="answer">
+      Views are virtual tables created by storing SQL queries that dynamically
+      generate results without storing data physically. They simplify complex
+      queries by encapsulating logic, provide abstraction for security by hiding
+      sensitive columns, and ensure consistent access patterns across
+      applications. Views can be simple (selecting from one table) or complex
+      (with joins and aggregations). Some databases support updatable views that
+      allow INSERT, UPDATE, and DELETE operations. Views are excellent for
+      presenting data differently to different users or applications.
+    </div>
+
+    <div class="question">5. What are Database Indexes?</div>
+    <div class="answer">
+      Indexes are data structures that improve query performance by creating
+      quick lookup paths to data.
+      <span class="important">Primary indexes</span> are unique identifiers for
+      each row (clustered). <span class="important">Secondary indexes</span> are
+      non-unique indexes on other columns (non-clustered).
+      <span class="important">Composite indexes</span> span multiple columns
+      together for complex queries.
+      <span class="important">Unique indexes</span> ensure column values are
+      distinct. The trade-off is faster reads but slower writes (as indexes must
+      be updated) and additional storage space. Create indexes on frequently
+      queried columns, especially those in WHERE, JOIN, and ORDER BY clauses.
+    </div>
+
+    <div class="question">6. What are Database Transactions?</div>
+    <div class="answer">
+      Transactions group multiple operations into a single atomic unit following
+      ACID properties. <span class="important">Atomicity</span> ensures
+      all-or-nothing execution (all operations succeed or all fail).
+      <span class="important">Consistency</span> ensures the database moves from
+      one valid state to another, maintaining all constraints.
+      <span class="important">Isolation</span> ensures concurrent transactions
+      don't interfere with each other.
+      <span class="important">Durability</span> ensures committed changes
+      persist even after system failure. Control transactions using BEGIN to
+      start, COMMIT to save changes, and ROLLBACK to undo changes. Transactions
+      are essential for maintaining data integrity in financial systems,
+      inventory management, and any scenario requiring multiple related database
+      operations.
+    </div>
+
+    <div class="question">7. What are Stored Procedures vs Views?</div>
+    <div class="answer">
+      <span class="important">Stored Procedures</span> are precompiled SQL code
+      blocks that accept parameters, contain logic (IF/ELSE, loops, variables),
+      perform INSERT/UPDATE/DELETE operations, and can return values or result
+      sets. They encapsulate business logic at the database level.
+      <span class="important">Views</span> are virtual tables representing
+      SELECT query results, simplifying complex queries and providing data
+      abstraction, but are generally read-only (though some support updates).
+      Use procedures for complex business logic and data modifications; use
+      views for consistent data presentation and security abstraction.
+    </div>
+
+    <div class="question">8. What are Database Engines?</div>
+    <div class="answer">
+      Database engines determine how data is stored, retrieved, and managed.
+      <span class="important">InnoDB</span> provides ACID compliance, row-level
+      locking for concurrency, foreign key support, and crash recovery, making
+      it ideal for transactional applications.
+      <span class="important">MyISAM</span> offers fast reads, full-text search
+      capabilities, and table-level locking, but lacks transaction support.
+      <span class="important">Memory</span> engine stores data in RAM for
+      maximum speed but loses data on restart. Others include Aria (enhanced
+      MyISAM), Archive (compressed storage), and CSV (plain text). Choose
+      engines based on your application's specific requirements for
+      transactions, performance, and data integrity.
+    </div>
+
+    <div class="question">9. Explain the CAP Theorem</div>
+    <div class="answer">
+      The CAP theorem states that distributed database systems can only
+      guarantee two of three properties simultaneously:
+      <span class="important">Consistency</span> (all nodes see the same data at
+      the same time), <span class="important">Availability</span> (every request
+      receives a response), and
+      <span class="important">Partition tolerance</span> (system continues
+      despite network failures). You must pick two. Traditional SQL databases
+      choose consistency and availability. NoSQL databases like MongoDB often
+      choose availability and partition tolerance. Understanding CAP helps in
+      designing distributed systems and choosing appropriate databases.
+    </div>
+
+    <div class="question">10. What is Polyglot Persistence?</div>
+    <div class="answer">
+      Polyglot Persistence is the practice of using multiple database
+      technologies within a single application, choosing the best database for
+      each specific use case. For example, use PostgreSQL for transactional
+      data, Redis for caching and sessions, MongoDB for flexible document
+      storage, and Elasticsearch for full-text search. This approach optimizes
+      performance and capabilities by leveraging each database's strengths
+      rather than forcing a single database to handle all scenarios.
+    </div>
+
+    <div class="question">11. How Do You Handle Database Sharding?</div>
+    <div class="answer">
+      Sharding distributes data across multiple database servers based on a
+      shard key (like user ID or geographic region). Each shard holds a subset
+      of data, enabling horizontal scalability for massive datasets. Implement
+      sharding using tools like Vitess for MySQL, Citus for PostgreSQL, or
+      MongoDB's built-in sharding. Consider shard key selection carefully to
+      ensure even distribution and efficient queries. Sharding adds complexity
+      in joins, transactions, and maintenance, so implement only when
+      single-server capacity is insufficient.
+    </div>
+
+    <h2>Security Concepts (5 Questions)</h2>
+
+    <div class="question">1. What is SQL Injection?</div>
+    <div class="answer">
+      SQL Injection occurs when attackers insert malicious SQL code into input
+      fields to manipulate queries, potentially accessing, modifying, or
+      deleting unauthorized data. Prevention methods include using
+      <span class="important"
+        >prepared statements with parameterized queries</span
+      >
+      (mysqli_prepare, PDO) that separate SQL code from data, employing
+      <span class="important">ORM frameworks</span> (Eloquent, Doctrine) that
+      handle escaping automatically, validating and sanitizing all user input,
+      applying the
+      <span class="important">principle of least privilege</span> to database
+      users (limiting permissions), and implementing a Web Application Firewall
+      (WAF) to detect and block attacks.
+    </div>
+
+    <div class="question">2. What is Session Hijacking?</div>
+    <div class="answer">
+      Session Hijacking occurs when attackers steal or predict session IDs to
+      impersonate legitimate users and gain unauthorized access to their
+      accounts and data. Prevention strategies include always using
+      <span class="important">HTTPS</span> to encrypt session data in transit,
+      regenerating session IDs after login using
+      <span class="keyword">session_regenerate_id()</span>, setting
+      <span class="important">secure and httpOnly flags</span> on session
+      cookies to prevent JavaScript access, implementing
+      <span class="important">session timeout and idle timeout</span>
+      mechanisms, validating user agent and IP address for consistency, and
+      using strong, cryptographically secure session ID generation.
+    </div>
+
+    <div class="question">3. What is the OWASP Top 10 (2025 Update)?</div>
+    <div class="answer">
+      The OWASP Top 10 lists the most critical web application security risks.
+      Top risks include
+      <span class="important">Broken Access Control</span> (unauthorized access
+      to resources), <span class="important">Cryptographic Failures</span> (weak
+      encryption or exposed sensitive data), and
+      <span class="important">Injection</span> (SQL, NoSQL, command injection).
+      Mitigate these with Web Application Firewalls (WAFs), comprehensive input
+      validation and sanitization, Content Security Policy (CSP) headers, proper
+      authentication and authorization, encryption of sensitive data at rest and
+      in transit, and regular security audits and penetration testing.
+    </div>
+
+    <div class="question">4. Explain Zero Trust Architecture</div>
+    <div class="answer">
+      Zero Trust Architecture operates on the principle "never trust, always
+      verify," treating every access request as potentially hostile regardless
+      of origin. Implement Multi-Factor Authentication (MFA) for all users,
+      apply the <span class="important">principle of least privilege</span> by
+      granting minimum necessary permissions, continuously verify and validate
+      all access requests, segment networks to limit lateral movement, monitor
+      all activities with detailed logging, and implement identity-based access
+      controls. Zero Trust is essential for modern security in cloud-based and
+      remote work environments.
+    </div>
+
+    <div class="question">5. How Do You Prevent XSS in Modern Apps?</div>
+    <div class="answer">
+      Prevent Cross-Site Scripting (XSS) attacks by
+      <span class="important">escaping output</span> appropriately for context
+      (HTML, JavaScript, CSS, URL),
+      <span class="important">sanitizing input</span> using libraries like
+      DOMPurify to remove malicious code, implementing
+      <span class="important">Content Security Policy</span> (CSP) headers to
+      control which scripts can execute, using framework features that
+      auto-escape (like React's JSX or Vue's template syntax), validating input
+      against expected formats, and avoiding dangerous functions like eval() or
+      innerHTML with user data. Always treat user input as untrusted and escape
+      before rendering.
+    </div>
+
+    <h2>Additional Concepts (4 Questions)</h2>
+
+    <div class="question">1. What is Gearman?</div>
+    <div class="answer">
+      Gearman is a distributed job queue system that offloads tasks to multiple
+      workers across different machines, enabling parallel processing and load
+      distribution. Clients submit jobs to a central job server, which
+      dispatches them to available workers that can be written in different
+      languages. Gearman is ideal for background processing tasks like image
+      resizing, email sending, video encoding, or data processing without
+      blocking the main application flow. It provides fault tolerance,
+      scalability, and flexible worker management.
+    </div>
+
+    <div class="question">2. What is Vagrant?</div>
+    <div class="answer">
+      Vagrant is a development environment management tool that creates
+      reproducible, portable virtual machine configurations using simple text
+      files (Vagrantfile). It ensures consistent development environments across
+      team members regardless of host operating system, eliminating "works on my
+      machine" problems. Vagrant uses providers (VirtualBox, VMware, Docker) for
+      virtualization and provisioners (shell scripts, Ansible, Chef, Puppet) to
+      automate environment setup. Teams can share Vagrantfiles in version
+      control to replicate environments instantly.
+    </div>
+
+    <div class="question">3. What is Repository Pattern?</div>
+    <div class="answer">
+      The Repository Pattern abstracts data access logic by creating a layer
+      between business logic and data sources. Repositories provide a
+      collection-like interface for accessing domain objects, hiding the details
+      of database operations. This separation makes code more testable (easily
+      mock repositories), maintainable (centralized data access logic), and
+      flexible (swap data sources without changing business logic). Example:
+    </div>
+    <div class="code-block">
+      <span class="keyword">interface</span> UserRepositoryInterface { <br />
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">public function</span>
+      find($id); <br />
+      }
+    </div>
+
+    <div class="question">4. What is Multiple vs Multilevel Inheritance?</div>
+    <div class="answer">
+      <span class="important">Multiple Inheritance</span> occurs when a class
+      inherits from multiple parent classes simultaneously (not supported in
+      PHP/Java; use interfaces or traits instead). It can cause the diamond
+      problem where ambiguity arises if two parents have the same method.
+      <span class="important">Multilevel Inheritance</span> creates a chain of
+      inheritance where a class inherits from a parent, which itself inherits
+      from a grandparent (A → B → C), forming a hierarchy. PHP and most modern
+      languages support multilevel inheritance but not multiple class
+      inheritance, encouraging composition over inheritance.
+    </div>
+
+    <!-- Added: Backend and Frontend Architecture Q&A -->
+    <h2>Backend Architecture & Its Types</h2>
+
+    <div class="question">1. What is backend architecture?</div>
+    <div class="answer">
+      Backend architecture is the server-side design and organization of an
+      application that handles data processing, storage, business logic,
+      authentication, and integrations. It typically includes application
+      servers, databases, caching layers, message brokers, APIs, and
+      infrastructure for deployment, monitoring, and scaling.
+    </div>
+
+    <div class="question">2. What are common backend architecture types?</div>
+    <div class="answer">
+      Common types include:
+      <ul>
+        <li>
+          <span class="keyword">Monolithic</span>: Single deployable unit
+          containing the whole application. Simple to develop but can be hard to
+          scale and maintain as the codebase grows.
+        </li>
+        <li>
+          <span class="keyword">Layered / N-tier</span>: Logical separation into
+          layers (presentation, business, data) to improve organization and
+          separation of concerns.
+        </li>
+        <li>
+          <span class="keyword">Service-Oriented Architecture (SOA)</span>:
+          Application composed of coarse-grained services communicating over a
+          network, often with an enterprise service bus.
+        </li>
+        <li>
+          <span class="keyword">Microservices</span>: Small, independently
+          deployable services focused on single responsibilities. Improves
+          scalability and deployability but increases operational complexity.
+        </li>
+        <li>
+          <span class="keyword">Event-Driven</span>: Architecture centered on
+          events and asynchronous messaging, using message brokers for loose
+          coupling and scalability.
+        </li>
+        <li>
+          <span class="keyword">Serverless / Function-as-a-Service</span>: Small
+          pieces of code (functions) executed in response to events; the cloud
+          provider manages scaling and infrastructure.
+        </li>
+        <li>
+          <span class="keyword">Hexagonal / Ports and Adapters</span>:
+          Emphasizes testability and decoupling by isolating core business logic
+          from external systems via ports and adapters.
+        </li>
+      </ul>
+    </div>
+
+    <h2>Frontend Architecture & Its Types</h2>
+
+    <div class="question">1. What is frontend architecture?</div>
+    <div class="answer">
+      Frontend architecture describes the structure and patterns used to build
+      client-side applications. It encompasses component design, state
+      management, routing, build pipelines, performance optimizations,
+      accessibility, and strategies for collaboration and maintainability.
+    </div>
+
+    <div class="question">2. What are common frontend architecture types?</div>
+    <div class="answer">
+      Common approaches include:
+      <ul>
+        <li>
+          <span class="keyword">Single-Page Application (SPA)</span>: A
+          client-side app that dynamically updates the page without full reloads
+          (e.g., React, Vue, Angular).
+        </li>
+        <li>
+          <span class="keyword">Multi-Page Application (MPA)</span>: Traditional
+          websites where navigation loads full pages from the server; simpler
+          but less dynamic.
+        </li>
+        <li>
+          <span class="keyword">Server-Side Rendering (SSR)</span>: Pages are
+          rendered on the server for faster first paint and better SEO (e.g.,
+          Next.js, Nuxt).
+        </li>
+        <li>
+          <span class="keyword">Static Site Generation (SSG)</span>: Pages are
+          pre-rendered at build time for very fast delivery (e.g., Hugo,
+          Gatsby).
+        </li>
+        <li>
+          <span class="keyword">Progressive Web App (PWA)</span>: Web apps with
+          offline support, installability, and native-like behavior via service
+          workers.
+        </li>
+        <li>
+          <span class="keyword">Isomorphic / Universal</span>: Shared rendering
+          code that runs on both server and client for improved performance and
+          SEO.
+        </li>
+        <li>
+          <span class="keyword">Micro-frontend</span>: Splits a frontend into
+          independently developed and deployed fragments, useful for large teams
+          and incremental upgrades.
+        </li>
+      </ul>
+    </div>
+
+    <h2>Best Practices & Tips (10 Tips)</h2>
+
+    <div class="tip-section">
+      <div class="tip-heading">✔️ Development Best Practices</div>
+
+      <div class="answer">
+        <strong>1. Use Dependency Injection:</strong> Pass dependencies through
+        constructors rather than creating them inside classes. This promotes
+        loose coupling, easier testing through mocking, and more flexible,
+        maintainable code.
+      </div>
+
+      <div class="answer">
+        <strong>2. Follow SOLID Principles:</strong> Apply Single
+        Responsibility, Open/Closed, Liskov Substitution, Interface Segregation,
+        and Dependency Inversion principles to create maintainable, scalable
+        object-oriented code.
+      </div>
+
+      <div class="answer">
+        <strong>3. Use Type Hints:</strong> Leverage PHP type hints and
+        TypeScript for type safety. Type hints catch errors early, improve IDE
+        support, serve as documentation, and make refactoring safer.
+      </div>
+
+      <div class="answer">
+        <strong>4. Implement Error Handling:</strong> Use try-catch blocks,
+        custom exception classes, and centralized error handlers. Log errors
+        with context, display user-friendly messages, and never expose sensitive
+        details in production.
+      </div>
+
+      <div class="answer">
+        <strong>5. Use Laravel's Built-in Features:</strong> Leverage Eloquent
+        ORM, authentication scaffolding, validation, queues, caching, and other
+        framework features instead of reinventing the wheel. Framework features
+        are tested, optimized, and well-documented.
+      </div>
+
+      <div class="answer">
+        <strong>6. Write Tests:</strong> Implement unit tests for business
+        logic, integration tests for API endpoints, and end-to-end tests for
+        critical user flows. Tests serve as documentation, catch regressions,
+        and enable confident refactoring.
+      </div>
+
+      <div class="answer">
+        <strong>7. Use Caching Strategically:</strong> Cache expensive queries,
+        computed results, and frequently accessed data. Implement proper cache
+        invalidation strategies and use appropriate TTL values. Remember: "There
+        are only two hard things in Computer Science: cache invalidation and
+        naming things."
+      </div>
+
+      <div class="answer">
+        <strong>8. Follow PSR Standards:</strong> Adhere to PHP-FIG standards
+        like PSR-1 (Basic Coding Standard), PSR-4 (Autoloading), and PSR-12
+        (Extended Coding Style). Standards ensure code consistency across
+        projects and teams.
+      </div>
+
+      <div class="answer">
+        <strong>9. Keep Controllers Thin:</strong> Move business logic to
+        service classes, data access to repositories, and validation to form
+        requests. Controllers should only orchestrate operations, not implement
+        them. This follows Single Responsibility Principle and improves
+        testability.
+      </div>
+
+      <div class="answer">
+        <strong>10. Use Database Transactions:</strong> Wrap related database
+        operations in transactions to ensure data consistency. If any operation
+        fails, roll back all changes. Transactions are essential for operations
+        like transferring money, updating inventory, or any scenario requiring
+        atomic multi-table updates.
+      </div>
+    </div>
+
+    <div
+      style="
+        margin-top: 50px;
+        padding: 30px;
+        background: #ebf5fb;
+        border-left: 5px solid #1a5276;
+        border-radius: 5px;
+      "
+    >
+      <h2 style="margin-top: 0; color: #1a5276; font-size: 18pt;">
+        📚 How to Use This Handbook
+      </h2>
+      <div class="answer">
+        This comprehensive Developer Interview Handbook covers essential
+        concepts across PHP, Laravel, JavaScript, Node.js, MongoDB, React, MERN
+        Stack, Vue.js, Nuxt.js, databases, and security. Use it to:
+      </div>
+      <ul style="margin-top: 15px;">
+        <li>
+          <strong>Prepare for technical interviews</strong> by reviewing
+          questions and understanding comprehensive answers
+        </li>
+        <li>
+          <strong>Reference quick examples</strong> and code snippets during
+          development
+        </li>
+        <li>
+          <strong>Strengthen fundamentals</strong> across the full stack
+          development ecosystem
+        </li>
+        <li>
+          <strong>Compare technologies</strong> and understand when to use each
+          approach
+        </li>
+        <li>
+          <strong>Learn best practices</strong> for writing production-ready
+          code
+        </li>
+      </ul>
+      <div
+        class="answer"
+        style="margin-top: 15px; font-style: italic; color: #ca6f1e;"
+      >
+        💡 <strong>Pro Tip:</strong> Don't just memorize answers. Understand the
+        concepts, practice implementing them, and be ready to discuss trade-offs
+        and real-world applications during interviews.
+      </div>
+    </div>
+
+    <div
+      style="
+        margin-top: 40px;
+        text-align: center;
+        padding: 20px;
+        border-top: 2px solid #1a5276;
+      "
+    >
+      <p style="color: #7f8c8d; font-size: 11pt;">
+        Developer Interview Handbook 2025 • Comprehensive Guide
+      </p>
+      <p style="color: #7f8c8d; font-size: 10pt; margin-top: 10px;">
+        For best results when printing: Use A4/Letter size, enable background
+        graphics, and set margins to "Normal"
+      </p>
+    </div>
+  </body>
+</html>
